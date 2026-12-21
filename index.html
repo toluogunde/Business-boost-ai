@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Google AdSense -->
+<!-- Google AdSense publisher loader: ads will only render after site approval and a valid ad-unit slot is configured. -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1243746333895816"
      crossorigin="anonymous"></script>
 
@@ -96,6 +96,19 @@
 @media(max-width:760px){.home-entry-grid{grid-template-columns:1fr;gap:13px;margin-top:15px}.home-entry-card{padding:16px}.home-entry-card .form-grid{grid-template-columns:1fr 1fr}.home-entry-card .form-field.full{grid-column:1/-1}}
 @media(max-width:390px){.home-entry-card .form-grid{grid-template-columns:1fr}.home-entry-card .form-field.full{grid-column:auto}}
 
+
+/* V.2.0 — minimal, faint black sidebar entry */
+.bb-v20-nav{opacity:.38!important;border:1px solid transparent!important;background:transparent!important;color:#000!important;letter-spacing:.02em;transition:opacity .2s ease,background .2s ease}
+.bb-v20-nav:hover,.bb-v20-nav.active{opacity:.78!important;background:rgba(0,0,0,.045)!important;color:#000!important;border-color:transparent!important}
+.bb-v20-nav .ico{color:#000!important;font-size:16px;opacity:.58}
+.bb-v20-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.bb-v20-stat{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(139,92,246,.055)}
+.bb-v20-stat span{display:block;color:var(--muted);font-size:11px}.bb-v20-stat strong{display:block;font-size:23px;margin-top:5px}
+.bb-v20-table-wrap{overflow:auto}.bb-v20-table{width:100%;border-collapse:collapse;min-width:700px}.bb-v20-table th,.bb-v20-table td{padding:11px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:12px}.bb-v20-table th{color:var(--muted);font-weight:700}
+.bb-v20-status{display:inline-flex;padding:4px 8px;border-radius:99px;font-size:10px;font-weight:800;background:rgba(251,191,36,.10);color:#fbbf24}.bb-v20-status.approved{background:rgba(52,211,153,.11);color:#34d399}.bb-v20-status.rejected{background:rgba(251,113,133,.11);color:#fb7185}
+.bb-v20-actions{display:flex;gap:6px;flex-wrap:wrap}.bb-v20-actions .btn{padding:7px 9px;font-size:11px}
+@media(max-width:650px){.bb-v20-summary{grid-template-columns:1fr}.bb-v20-stat strong{font-size:20px}}
+
 </style>
 
 <style>
@@ -140,6 +153,11 @@ button{touch-action:manipulation}
 @media(max-width:760px){.auth-grid{grid-template-columns:1fr}.toolkit-grid{grid-template-columns:1fr}.insight-grid{grid-template-columns:1fr}.pack-grid{grid-template-columns:1fr}.report-bar-row{grid-template-columns:72px minmax(45px,1fr) 78px}.report-table th,.report-table td{padding:8px 5px;font-size:10px}}
 
 </style>
+
+<style>
+.bb-web-intro{display:flex;justify-content:space-between;align-items:center;gap:18px;background:linear-gradient(120deg,#171d39,#292052);border:1px solid rgba(167,139,250,.25);padding:24px;margin-bottom:18px}.bb-web-intro h2{margin:5px 0 8px;font-size:clamp(20px,3vw,28px)}.bb-web-intro p{margin:0;color:#c2c8e0;max-width:650px;line-height:1.6}.bb-web-globe{font-size:64px;color:#bda7ff}.bb-project-layout{display:grid;grid-template-columns:minmax(230px,.75fr) minmax(0,1.7fr);gap:16px}.bb-project-list{display:grid;gap:9px}.bb-project-item{width:100%;text-align:left;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:13px;padding:13px;color:var(--text);cursor:pointer}.bb-project-item.active{border-color:#9b7bff;background:rgba(139,92,246,.14)}.bb-project-item strong{display:block;margin-bottom:4px}.bb-project-item small{color:var(--muted);overflow-wrap:anywhere}.bb-project-item .bb-status{display:inline-block;font-size:10px;color:#fbbf24;margin-top:8px}.bb-project-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}.bb-project-metric{padding:14px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025)}.bb-project-metric span{display:block;color:var(--muted);font-size:12px}.bb-project-metric strong{display:block;font-size:23px;margin-top:6px}.bb-empty{text-align:center;padding:35px 12px}.bb-empty-icon{font-size:40px}.bb-empty p{color:var(--muted);line-height:1.6}.bb-steps{display:flex;gap:10px;flex-wrap:wrap}.bb-steps span{border:1px solid var(--line);border-radius:30px;padding:8px 12px;font-size:12px;color:var(--muted)}.bb-code{white-space:pre-wrap;overflow-wrap:anywhere;background:#080b16;border:1px solid var(--line);border-radius:12px;padding:12px;font:11px/1.6 monospace;color:#b9c8ff;max-height:170px;overflow:auto}.bb-note{font-size:12px;color:#fbbf24;line-height:1.55}.bb-expense-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}@media(max-width:760px){.bb-project-layout{grid-template-columns:1fr}.bb-web-intro{padding:17px}.bb-web-globe{font-size:42px}.bb-project-metrics{grid-template-columns:1fr 1fr}}
+</style>
+
 </head>
 <body>
 <div class="app">
@@ -162,9 +180,11 @@ button{touch-action:manipulation}
         <button class="nav-btn" data-page="orders" onclick="navigate('orders')"><span class="ico">🛒</span>Orders</button>
         <button class="nav-btn" data-page="customers" onclick="navigate('customers')"><span class="ico">♙</span>Customers</button>
         <button class="nav-btn" data-page="promo" onclick="navigate('promo')"><span class="ico">✦</span>Promo Studio</button>
-        <button class="nav-btn" data-page="ai-coach" onclick="navigate('ai-coach')"><span class="ico">✧</span>Business Assistant AI <span class="tiny" style="margin-left:auto;color:#c4a8ff">VIP</span></button>
+        <button class="nav-btn" data-page="ai-coach" onclick="navigate('ai-coach')"><span class="ico">✧</span>Business Assistant AI <span class="tiny" style="margin-left:auto;color:#c4a8ff">SOON</span></button>
         <button class="nav-btn" data-page="growth" onclick="navigate('growth')"><span class="ico">▤</span>Reports</button>
         <button class="nav-btn" data-page="subscriptions" onclick="navigate('subscriptions')"><span class="ico">♛</span>Subscriptions</button>
+        <button class="nav-btn" data-page="websites" onclick="navigate('websites')"><span class="ico">🌐</span>Website Projects</button>
+        <button class="nav-btn" data-page="finances" onclick="navigate('finances')"><span class="ico">₦</span>Financial Command Centre</button>
       </nav>
       <div class="action-shortcuts" aria-label="Quick actions">
         <button type="button" class="btn" onclick="focusHomeEntry('sale')" aria-label="Record a sale"><span aria-hidden="true">↗</span> Record sale</button>
@@ -184,6 +204,33 @@ button{touch-action:manipulation}
     </aside>
 
     <main class="main">
+
+      <!-- MULTI-WEBSITE PROJECTS -->
+      <section class="page" id="page-websites">
+        <div class="page-head"><div><div class="eyebrow">Connected properties</div><h1>Website Projects</h1><p>Manage multiple websites independently from one Business Boost AI account.</p></div><div class="head-actions"><button class="btn primary" onclick="bbShowWebsiteForm()">＋ Add website project</button></div></div>
+        <div class="bb-web-intro card"><div><div class="eyebrow">MULTI-PROJECT WORKSPACE</div><h2>Every website. Its own analytics.</h2><p>Add multiple websites and switch between their individual performance dashboards. Project records are kept separate.</p></div><div class="bb-web-globe">◎</div></div>
+        <div id="bbWebsiteForm" class="card" style="display:none;margin-bottom:18px">
+          <div class="card-title"><h3>Add a website project</h3><button class="btn small-btn" onclick="bbHideWebsiteForm()">Close</button></div>
+          <div class="form-grid">
+            <div class="form-field"><label for="bbWebsiteName">Project name</label><input class="field" id="bbWebsiteName" placeholder="e.g. Main online store"></div>
+            <div class="form-field"><label for="bbWebsiteUrl">Website URL</label><input class="field" id="bbWebsiteUrl" type="url" placeholder="https://example.com"></div>
+            <div class="form-field"><label for="bbWebsiteType">Project type</label><select class="field" id="bbWebsiteType"><option>E-commerce</option><option>Company website</option><option>Real estate</option><option>Subscription platform</option><option>Portfolio</option><option>Blog / publication</option><option>Other</option></select></div>
+          </div>
+          <div class="modal-actions"><button class="btn primary" onclick="bbAddWebsiteProject()">Create project</button></div>
+        </div>
+        <div class="bb-project-layout"><div class="card"><div class="card-title"><h3>Your projects</h3><span class="pill" id="bbWebsiteCount">0 projects</span></div><div id="bbWebsiteList" class="bb-project-list"><div class="muted">No website projects yet. Add your first website.</div></div></div>
+        <div class="card" id="bbWebsiteDetail"><div class="bb-empty"><div class="bb-empty-icon">🌐</div><h3>No project selected</h3><p>Add a website project to start building its individual analytics dashboard.</p><button class="btn primary" onclick="bbShowWebsiteForm()">＋ Add website project</button></div></div></div>
+        <div class="card" style="margin-top:18px"><div class="card-title"><h3>Connect your website tracking</h3><span class="pill">Setup guide</span></div><p class="muted">Each project will have its own tracking ID. Install its tracking code on that website only. Live analytics require the secure tracking endpoint and database configuration to be deployed.</p><div class="bb-steps"><span>1. Create a project</span><span>2. Install its unique code</span><span>3. Verify ownership</span><span>4. View its analytics</span></div></div>
+      </section>
+      <!-- FINANCIAL COMMAND CENTRE -->
+      <section class="page" id="page-finances">
+        <div class="page-head"><div><div class="eyebrow">Business finances</div><h1>Financial Command Centre</h1><p>Track revenue and manually record operating and API expenses.</p></div></div>
+        <div class="grid stats-grid"><div class="card stat-card"><div class="stat-top"><span>Recorded revenue</span></div><div class="stat-value" id="bbFinRevenue">₦0</div></div><div class="card stat-card"><div class="stat-top"><span>Recorded expenses</span></div><div class="stat-value" id="bbFinExpenses">₦0</div></div><div class="card stat-card"><div class="stat-top"><span>Estimated net result</span></div><div class="stat-value" id="bbFinNet">₦0</div></div></div>
+        <div class="card" style="margin-top:18px"><div class="card-title"><h3>Record an expense</h3></div><div class="form-grid"><div class="form-field"><label>Expense name</label><input class="field" id="bbExpenseName" placeholder="e.g. OpenAI API usage"></div><div class="form-field"><label>Amount (₦)</label><input class="field" id="bbExpenseAmount" type="number" min="0" step="0.01" placeholder="15000"></div><div class="form-field"><label>Category</label><select class="field" id="bbExpenseCategory"><option>API / Software</option><option>Hosting</option><option>Marketing</option><option>Staff</option><option>Operations</option><option>Other</option></select></div><div class="form-field"><label>Date</label><input class="field" id="bbExpenseDate" type="date"></div></div><div class="modal-actions"><button class="btn primary" onclick="bbAddExpense()">Save expense</button></div></div>
+        <div class="card" style="margin-top:18px"><div class="card-title"><h3>Expense records</h3></div><div id="bbExpenseList" class="muted">No expenses recorded yet.</div></div>
+        <p class="tiny muted" style="margin-top:12px">Financial totals are based on records entered in this app. They are not bank-verified accounting statements.</p>
+      </section>
+
       <!-- HOME -->
       <section class="page active" id="page-home">
         <div class="page-head"><div><div class="eyebrow">Your business at a glance</div><h1 id="greetingTitle">Good afternoon 👋</h1><p>Here's what's happening with your business today.</p></div><div class="head-actions"><button class="btn" type="button" onclick="focusHomeEntry('sale')" aria-label="Record a sale"><span aria-hidden="true">↗</span> Record sale</button><button class="btn primary" type="button" onclick="focusHomeEntry('product')" aria-label="Add a product"><span aria-hidden="true">＋</span> Add product</button></div></div>
@@ -291,32 +338,27 @@ button{touch-action:manipulation}
         <div class="card table-card"><div class="table-toolbar"><h3>Customer directory</h3><input class="field search-field" id="customerSearch" placeholder="Search customers…" oninput="renderCustomers()"></div><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Email</th><th>Orders</th><th>Action</th></tr></thead><tbody id="customerRows"></tbody></table></div><div id="customerEmpty" class="empty hidden"><div class="empty-icon">♙</div><strong>No customers added</strong><p>Add customers to keep your records organised.</p><button class="btn primary small-btn" onclick="openModal('customer')">＋ Add customer</button></div></div>
       </section>
 
-      <!-- BUSINESS AI COACH -->
+      <!-- BUSINESS AI COACH — FEATURE COMING SOON -->
       <section class="page" id="page-ai-coach">
         <div class="page-head">
-          <div><div class="eyebrow">Your business thinking partner</div><h1>Business Assistant AI ✧</h1><p>Ask practical questions about sales, customers, operations and growth.</p></div>
-          <span class="pill">PAID MEMBER FEATURE</span>
+          <div><div class="eyebrow">Intelligent business support</div><h1>Business Assistant AI ✧</h1><p>Practical business insights, content assistance and growth recommendations.</p></div>
+          <span class="pill">COMING SOON</span>
         </div>
-        <div class="card" id="coachLockedPanel">
-          <div class="card-title"><div><h3>Unlock Business AI Coach</h3><p>Business Assistant AI is included with VIP Lite, VIP and Premium, with different monthly request limits.</p></div><span class="badge">VIP / PREMIUM</span></div>
-          <p class="muted">Choose a plan to preview the member experience. Plan preview is not a purchase and does not activate a real paid subscription.</p>
-          <button class="btn primary" type="button" onclick="navigate('subscriptions')">View subscriptions ♛</button>
-        </div>
-        <div class="card hidden" id="coachWorkspace">
-          <div class="card-title"><div><h3>Ask your Business Assistant AI</h3><p>Describe your business challenge and get a structured sample response.</p></div><span class="pill">MEMBER WORKSPACE</span></div>
-          <div class="form-field"><label for="coachQuestion">What would you like help with?</label><textarea id="coachQuestion" rows="4" placeholder="Example: My shop has visitors but few people complete a purchase. What should I investigate?"></textarea></div>
-          <div class="modal-actions" style="justify-content:flex-start;margin-top:12px"><button class="btn primary" type="button" onclick="askBusinessCoach()"><span aria-hidden="true">✧</span> Ask Business AI Coach</button><button class="btn" type="button" onclick="document.getElementById('coachQuestion').value='';document.getElementById('coachAnswer').textContent='Your answer will appear here.'">Clear</button></div>
-          <div class="coach-answer" id="coachAnswer" aria-live="polite" style="margin-top:14px">Your answer will appear here. This prototype uses a local sample response; connect an AI provider through a secure backend for live AI answers.</div>
+        <div class="card" style="max-width:850px;padding:28px">
+          <div style="font-size:42px;margin-bottom:12px" aria-hidden="true">✧</div>
+          <span class="badge">IN DEVELOPMENT</span>
+          <h2 style="margin:14px 0 8px">Business AI is coming soon</h2>
+          <p class="muted" style="line-height:1.7">We are preparing the Business Boost AI assistant and intelligent tools. AI features are not currently active, and no AI requests or AI usage charges will be applied from this page.</p>
           <div class="divider"></div>
-          <div id="salesAdviceVipPanel">
-            <div class="card-title"><div><h3>Improve your sales advice</h3><p>Scan the home dashboard, product catalogue, customer records and order history for practical, evidence-based ways to improve sales.</p></div><span class="badge">VIP / PREMIUM ONLY</span></div>
-            <button class="btn primary" type="button" onclick="generateSalesAdvice()">✦ Improve your sales advice</button>
-            <div id="salesAdviceOutput" class="toolkit-output" style="margin-top:12px">Your business scan and professional recommendations will appear here.</div>
-            <p class="tiny muted" style="margin-top:8px">The scan uses business totals and patterns stored in this app. It does not display or send customer names, phone numbers or email addresses.</p>
-            <div class="divider"></div>
-          </div>
-          <div id="coachUsagePanel" class="card" style="padding:14px;margin-top:12px"></div>
-          <p class="tiny muted" style="margin-top:10px">Prototype notice: no external AI model is connected yet. The current response tools are local guided drafts and analytical rules, not live model-generated answers. Avoid entering private customer information.</p>
+          <h3>What is planned</h3>
+          <ul class="muted" style="line-height:1.9;padding-left:20px">
+            <li>Business questions and guided recommendations</li>
+            <li>Sales and performance insights</li>
+            <li>Marketing content and campaign assistance</li>
+            <li>Customer feedback analysis</li>
+          </ul>
+          <p class="tiny muted" style="margin-top:16px">Availability will be announced after secure AI services, usage limits and privacy safeguards are configured.</p>
+          <button class="btn" type="button" onclick="navigate('home')">Return to dashboard</button>
         </div>
       </section>
 
@@ -326,8 +368,24 @@ button{touch-action:manipulation}
           <div><div class="eyebrow">Choose the tools your business needs</div><h1>Subscriptions ♛</h1><p>Explore Free, VIP Lite, VIP and Premium membership options.</p></div>
           <span class="pill" id="currentPlanBadge">CURRENT PREVIEW: FREE</span>
         </div>
-        <div class="notice" style="margin-bottom:16px"><strong>Prototype pricing and access preview</strong><br>Prices and plan cards are displayed for product testing. Payment processing and secure server-side subscription activation are not connected in this version. Selecting a plan below changes only this browser's demo preview.</div>
-        <div class="card" style="margin-bottom:16px"><h3>Subscription payment methods (setup preview)</h3><p>For a live launch, connect a payment provider such as Paystack or Flutterwave through a secure server. Supported checkout options may include card payments and bank transfer, subject to provider and account approval.</p><div class="form-grid"><div class="notice"><strong>Debit / credit card</strong><br>Provider-hosted checkout collects card details. Never store card numbers or CVV in this app.</div><div class="notice"><strong>Bank transfer</strong><br>Use provider-generated virtual account or transfer instructions, then verify payment server-side before activating a plan.</div></div><p class="tiny muted">Demo only: these payment options are informational and do not accept payments or activate subscriptions. A trusted adult/business account owner should set up and supervise merchant accounts and financial agreements.</p></div>
+        <div class="notice" style="margin-bottom:16px"><strong>Manual bank transfer subscription</strong><br>Select a paid plan, transfer the exact amount to the account below, then submit your transfer details. Your subscription remains pending until the operator checks the bank account and approves it.</div>
+
+        <div class="card" id="bbV20PaymentCard" style="margin:16px 0">
+          <div class="card-title"><div><div class="eyebrow">BANK TRANSFER DETAILS</div><h3>Pay for your subscription</h3><p>After selecting a plan, transfer the exact amount and submit the details below.</p></div></div>
+          <div class="notice" style="margin:12px 0"><div><strong>Bank account number</strong></div><div class="row" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0"><strong id="bbV20AccountNumber" style="font-size:25px;letter-spacing:.04em">8135251112</strong><button class="btn small-btn" type="button" onclick="bbV20CopyAccount()" aria-label="Copy account number">▢ Copy</button></div><div><strong>Recipient name:</strong> Iretioluwa Taiwo</div><p class="tiny muted" style="margin:7px 0 0">Check the recipient name in your banking app before transferring. Copying the account number does not notify the business or confirm payment.</p></div>
+          <form id="bbV20PaymentForm" onsubmit="event.preventDefault();bbV20SubmitPayment();">
+            <div class="form-grid">
+              <div class="form-field"><label for="bbV20CustomerName">Your name</label><input class="field" id="bbV20CustomerName" maxlength="120" required placeholder="Your full name"></div>
+              <div class="form-field"><label for="bbV20CustomerEmail">Email address (optional; no account or sign-up required)</label><input class="field" id="bbV20CustomerEmail" type="email" maxlength="254" placeholder="you@example.com"></div>
+              <div class="form-field"><label for="bbV20Plan">Subscription plan</label><select class="field" id="bbV20Plan" required onchange="bbV20UpdateAmount()"><option value="vip-lite">VIP Lite — ₦1,000</option><option value="vip">VIP — ₦5,000</option><option value="premium">Premium — ₦15,000</option></select></div>
+              <div class="form-field"><label for="bbV20Amount">Amount to transfer (₦)</label><input class="field" id="bbV20Amount" type="number" readonly value="1000"></div>
+              <div class="form-field"><label for="bbV20Sender">Name on sending bank account</label><input class="field" id="bbV20Sender" maxlength="120" required placeholder="Sender account name"></div>
+              <div class="form-field" style="grid-column:1/-1"><label for="bbV20Reference">Transfer reference / narration</label><input class="field" id="bbV20Reference" maxlength="160" required placeholder="Enter transfer reference after paying"></div>
+            </div>
+            <div class="row" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px"><button class="btn primary" type="submit">Submit payment for approval</button><span class="tiny muted" id="bbV20SubmitStatus">Choose a plan, transfer, then submit your details.</span></div>
+          </form>
+          <p class="tiny muted" style="margin-top:10px">A request is not proof of payment. The operator must verify the actual bank credit. Requests not reviewed within 24 hours are marked for a 50% refund review; refunds are sent manually.</p>
+        </div>
         <div class="plan-grid">
           <article class="plan-card" id="plan-free">
             <div class="eyebrow">STARTER</div><h3>Free</h3><span class="plan-active-marker" id="planStatusFree" hidden>Free active</span><div class="plan-price">₦0 <span class="tiny muted">/ month</span></div>
@@ -338,17 +396,17 @@ button{touch-action:manipulation}
             <div class="eyebrow">GET STARTED</div><h3>VIP Lite</h3><span class="plan-active-marker" id="planStatusVipLite" hidden>VIP Lite active · preview</span><div class="plan-price">₦1,000 <span class="tiny muted">/ month</span></div>
             <ul><li>Free plan benefits</li><li>10 Business Assistant AI requests per month</li><li>Connected business channels when configured</li><li>Ad-free member experience</li><li>Alternative unlock: one rewarded ad plus one referral invitation to a different new person each day for 7 days</li><li>Or pay ₦1,000 for one month of VIP Lite, once secure checkout is connected</li></ul>
             <button class="btn" type="button" onclick="setDemoPlan('vip-lite')">Preview VIP Lite</button>
-            <button class="btn primary" type="button" style="margin-top:8px" onclick="startVipLitePayment()">Pay ₦1,000 for VIP Lite</button>
+            <button class="btn primary" type="button" style="margin-top:8px" onclick="bbV20StartPlan('vip-lite')">Pay ₦1,000 for VIP Lite</button>
           </article>
           <article class="plan-card featured" id="plan-vip">
             <div class="eyebrow">POPULAR</div><h3>VIP</h3><span class="plan-active-marker" id="planStatusVip" hidden>VIP active · preview</span><div class="plan-price">₦5,000 <span class="tiny muted">/ month</span></div>
             <ul><li>VIP Lite benefits</li><li>Business AI Coach</li><li>VIP-only AI advertisement template tool</li><li>6 VIP marketing toolkits: Campaign Planner, Copy & Caption Generator, Creative Brief Generator, Social Content Calendar, Offer & Promotion Builder and Brand Voice Assistant</li><li>100 monthly AI requests</li><li>Improve your sales advice: business scan across dashboard, products, customers and orders</li><li>Weekly, monthly and yearly sales comparison reports</li><li>Deeper business insights</li><li>Ad-free member experience</li></ul>
-            <button class="btn primary" type="button" onclick="setDemoPlan('vip')">Preview VIP</button>
+            <button class="btn" type="button" onclick="setDemoPlan('vip')">Preview VIP</button><button class="btn primary" type="button" style="margin-top:8px" onclick="bbV20StartPlan('vip')">Pay ₦5,000 for VIP</button>
           </article>
           <article class="plan-card" id="plan-premium">
             <div class="eyebrow">FULL TOOLKIT</div><h3>Premium</h3><span class="plan-active-marker" id="planStatusPremium" hidden>Premium active · preview</span><div class="plan-price">₦15,000 <span class="tiny muted">/ month</span></div>
             <ul><li>VIP and VIP Lite benefits</li><li>Business AI Coach</li><li>All 14 AI marketing toolkits</li><li>400 monthly AI requests</li><li>Advanced planning and insights</li><li>Premium reports with recorded costs, estimated net result, average order value and product-level analysis</li><li>Ad-free member experience</li></ul>
-            <button class="btn" type="button" onclick="setDemoPlan('premium')">Preview Premium</button>
+            <button class="btn" type="button" onclick="setDemoPlan('premium')">Preview Premium</button><button class="btn primary" type="button" style="margin-top:8px" onclick="bbV20StartPlan('premium')">Pay ₦15,000 for Premium</button>
           </article>
         </div>
         <div class="card" style="margin-top:18px">
@@ -558,6 +616,9 @@ button{touch-action:manipulation}
     <h3>22. Contact and operator details</h3><p>For questions about these Terms, use the Contact Us page and the WhatsApp contact displayed there. Before publication, the service operator should add its full legal name, business address, a monitored support email, and any required complaints or privacy contact details. The displayed WhatsApp contact is <strong>08135251112</strong>; verify that the number is controlled by and authorised for the service operator before publishing the app.</p>
     <p><strong>Important launch requirement:</strong> This document is a detailed draft, not a legal opinion or proof of regulatory compliance. The final operator must review it with a qualified professional, insert the correct legal entity and contact information, align it with actual data flows and provider contracts, and publish it only after the relevant integrations and customer-facing policies are verified.</p>
   </div>
+  <div style="display:flex;justify-content:flex-end;margin:18px 2px 4px">
+    <button type="button" class="bb-v20-terms-link" onclick="navigate('v20')" aria-label="Open v.2.0 payment approvals" style="background:transparent;border:0;color:#b9a6ff;opacity:.58;font-size:13px;letter-spacing:.3px;padding:10px 12px;min-height:38px;cursor:pointer;transition:opacity .2s ease" onmouseover="this.style.opacity='.95'" onmouseout="this.style.opacity='.58'">◈&nbsp; v.2.0</button>
+  </div>
 </section>
 <section class="page" id="page-contact">
   <div class="page-head"><div><div class="eyebrow">We're ready to hear from you</div><h1>Contact Us</h1><p>Questions, feedback or support about Business Boost AI.</p></div></div>
@@ -567,10 +628,10 @@ button{touch-action:manipulation}
   </div>
 </section>
 <section class="page" id="page-privacy"><div class="page-head"><div><div class="eyebrow">Legal information</div><h1>Privacy Policy</h1><button class="btn small-btn" onclick="downloadPrivacyPolicy()">Download policy</button><p>Business Boost AI · Prototype privacy notice</p></div></div><div class="card" style="line-height:1.75"><p><strong>Last updated: 28 November 2026</strong></p><p>This Privacy Policy explains how Business Boost AI (“the app”, “we”, “our”) handles information when you use this standalone prototype. It describes what information may be entered, how the app uses it, where it is stored, your responsibilities and choices, and limitations that apply before a public launch. This draft must be reviewed and updated to match the final product, its providers and applicable laws.</p><h3>1. Scope and nature of this prototype</h3><p>This version is a browser-based demonstration. As supplied in this ZIP, it uses local browser storage until the app operator completes the optional Supabase setup. Once configured and when you sign in, the app sends your business profile and workspace records to your own Supabase user workspace for cross-device access. The app does not currently connect a live AI provider, payment processor or automatic social-media publishing service. Browser settings, device backup, installed extensions or other software may have separate access practices.</p><h3>2. Information you may enter</h3><p>You may enter business name and owner display name; product names, descriptions, prices, stock quantities and codes; order dates, totals, status, quantities, per-sale costs and estimated profit; customer names and optional phone numbers or email addresses; referral contact numbers and daily referral-progress confirmations; business expenses; promotional text, image selections and contact details; preferences and settings. Avoid entering sensitive personal information, passwords, payment-card data, identity documents or information about people who have not agreed to its collection.</p><h3>3. Optional customer contact information</h3><p>Phone and email fields are optional in purchase recording. You should collect contact details only when reasonably necessary, explain the purpose to the customer and obtain any consent required. Use the information for legitimate order fulfilment, customer communication and recordkeeping, and do not use it for unsolicited marketing where consent or another lawful basis is required.</p><h3>4. How information is used</h3><p>Entered records are used by the app interface to display inventory, calculate sale totals and business summaries, show order status, organise customer records, estimate revenue and expenses, create promotional content from information you provide, and export data when you choose. Calculations are estimates based on entered data and may not constitute accounting, tax, financial or professional advice.</p><h3>5. Bulk sales and calculations</h3><p>When you record a bulk purchase, you may enter the quantity of units or buyers, the unit price and optional contact information. The app calculates the total as quantity multiplied by unit price. You are responsible for checking quantities, prices, refunds, taxes and the accuracy of the record.</p><h3>6. Local storage and retention</h3><p>Guest records, the demo plan-preview selection, monthly AI preview counters, VIP Lite demo reward-day progress and recent advertisement export labels remain in browser storage until you remove them, clear browser data, uninstall or reset the browser, or the device otherwise removes them. If Supabase is configured and you sign in, your workspace records are also sent to the Supabase project and stored in the row associated with your authenticated account under row-level security policies. Signed-in records are cached in the browser for app use. Selected advertisement photos are used locally in the browser to build the preview and exported PNG; this prototype does not upload them to an AI service. This prototype does not include a remote deletion screen or independent backup/recovery service. Exported files and downloaded promotional images are stored outside the app and are governed by your device and destination platform settings. Clearing local storage may permanently erase app records.</p><h3>7. Sharing and external platforms</h3><p>The app may allow you to download promotional graphics, copy captions, open a WhatsApp contact or referral invitation, or invoke a device sharing function. When you open WhatsApp, the phone number and message are passed to WhatsApp through its link service; WhatsApp then handles the communication under its own policies. You decide whether and where to share content. TikTok, Instagram, email providers, cloud backups, browsers and other platforms have their own policies and may collect data independently. Business Boost AI does not control their processing.</p><h3>8. AI and third-party services</h3><p>A Supabase account and cloud workspace integration is included as an optional configuration path, but it remains inactive until the app operator supplies project settings, configures email/Google providers and applies the included database security policies. The current marketing and coaching drafts are generated locally; no external AI model is connected. Payments, analytics, advertising and social account connections are not enabled. Before a public launch, the operator must identify providers, data sent, purposes, lawful bases, retention, international transfers, controls and applicable terms. Do not assume AI-generated text is verified or guaranteed to produce sales.</p><h3>9. Security</h3><p>We encourage device lock, current software, reputable browsers, careful file handling and secure storage of exported records. Local storage is not encrypted by this prototype as a dedicated security feature, and access to your unlocked device or browser may expose records. This demonstration has not been independently security audited and should not be used to store highly confidential information or credentials.</p><h3>10. Accuracy and responsibility</h3><p>You are responsible for keeping entries accurate, checking calculations, managing customer expectations, complying with applicable consumer, advertising, tax and business record rules, and obtaining permission for images, testimonials and customer information. Promotional statements should be truthful, clear and substantiated. The app does not guarantee sales, reach, profit, business growth or availability.</p><h3>11. Children's privacy</h3><p>This prototype is not designed to collect sensitive information from children. Business owners should not use it to store children's personal information unless they have an appropriate lawful basis, permissions and safeguards under applicable law. A public release should include an age-appropriate privacy process and parental or guardian requirements where applicable.</p><h3>12. Your choices and rights</h3><p>Depending on your location and applicable law, you may have rights to access, correct, delete, restrict or object to processing, withdraw consent, or complain to a regulator. You can edit or remove records using the app controls where available, log out, or clear browser storage through your device/browser settings. If cloud sync is enabled, logging out does not delete your cloud workspace; a separate verified account-deletion and data-rights process must be provided before public launch.</p><h3>13. Nigeria and other jurisdictions</h3><p>For users in Nigeria, a public service should be designed to comply with the Nigeria Data Protection Act 2023 and relevant guidance, including transparent notice, lawful processing, minimisation, security, retention, rights and accountability. Other jurisdictions may impose additional requirements. This policy is a product draft and is not legal advice or a guarantee of compliance.</p><h3>14. Changes to this policy</h3><p>We may update this notice as features, storage, providers or applicable laws change. A released product should provide an effective date, notice of material changes and a way to access the current policy. Continued use after an update may be subject to the revised notice and any consent requirements.</p><h3>15. Contact</h3><p>For a public launch, replace this placeholder with the operator's legal name, privacy contact email and any required business address or data-protection contact: <strong>[Insert official privacy contact details before release.]</strong></p><p><strong>Prototype notice:</strong> This document is a lengthy draft for a prototype. It must be reviewed by a qualified professional and updated to accurately reflect the deployed app before publication.</p></div></section><section class="page" id="page-account">
-        <div class="page-head"><div><div class="eyebrow">Optional account access</div><h1>Sign in or create an account</h1><p>You can continue using the app without signing in. An account is recommended for access from more than one device.</p></div><span class="pill">OPTIONAL</span></div>
+        <div class="page-head"><div><div class="eyebrow">Administrator / optional account access</div><h1>Sign in or create an account</h1><p>Customers can use the app without signing in. The operator must use email OTP sign-in to access the private v.2.0 payment review dashboard.</p></div><span class="pill">OPTIONAL</span></div>
         <div class="auth-grid">
           <div class="card">
-            <div class="card-title"><div><h3>Email sign up / sign in</h3><p>Enter your details and receive a one-time code in your email inbox.</p></div><span class="badge">EMAIL OTP</span></div>
+            <div class="card-title"><div><h3>Email sign in / account</h3><p>Enter your details and receive a one-time code in your email inbox.</p></div><span class="badge">EMAIL OTP</span></div>
             <div class="form-grid">
               <div class="form-field full"><label for="bbAuthMode">I want to</label><select class="field" id="bbAuthMode"><option value="signup">Create a new account</option><option value="signin">Sign in to an existing account</option></select></div>
               <div class="form-field full"><label for="bbAuthName">Name</label><input class="field" id="bbAuthName" autocomplete="name" placeholder="Your full name"></div>
@@ -583,16 +644,24 @@ button{touch-action:manipulation}
             <div class="auth-status" id="bbAuthStatus" role="status" aria-live="polite" style="margin-top:14px">You are using the app as a guest. Account sign in is optional.</div>
             <div class="modal-actions" style="justify-content:flex-start"><button class="btn danger" id="bbSignOutButton" type="button" onclick="bbSignOut()" hidden>Log out</button></div>
           </div>
-          <div class="card">
-            <div class="card-title"><div><h3>Continue with Google</h3><p>Choose one of the Google accounts available in your browser.</p></div><span class="badge">GOOGLE</span></div>
-            <button class="auth-provider" type="button" onclick="bbSignInWithGoogle()"><span class="google-g">G</span> Continue with Google</button>
-            <p class="tiny muted" style="margin-top:13px">Google will open its secure account chooser. Select the account you want, then approve access to Business Boost AI.</p>
-            <div class="divider"></div>
-            <h3>Why use a Google or Gmail account?</h3>
-            <p class="muted" style="font-size:13px;line-height:1.65">It is important to sign up with a Gmail or Google account so that, after cloud sync is configured, your business information can be opened on another device.</p>
-            <p class="tiny muted">Signing in alone does not enable cross-device sync until the app owner has configured the secure cloud database. Your records remain stored on this device until then.</p>
-          </div>
+
         </div>
+      </section>
+
+      <!-- V.2.0 SUBSCRIPTION APPROVAL CENTRE -->
+      <section class="page" id="page-v20">
+        <div class="page-head"><div><div class="eyebrow">PRIVATE ADMIN WORKSPACE</div><h1>v.2.0 · Payment approvals</h1><p>Review subscription transfers, confirm the amount and plan, then approve or reject each request.</p></div><div class="head-actions"><button class="btn" type="button" onclick="bbV20LoadRequests()">↻ Refresh</button></div></div>
+        <div class="notice" id="bbV20AdminNotice">Payment requests are stored in Supabase. Sign in with the administrator account to review private records.</div>
+        <div class="bb-v20-summary">
+          <div class="bb-v20-stat"><span>Pending requests</span><strong id="bbV20PendingCount">—</strong></div>
+          <div class="bb-v20-stat"><span>Approved requests</span><strong id="bbV20ApprovedCount">—</strong></div>
+          <div class="bb-v20-stat"><span>Pending amount</span><strong id="bbV20PendingAmount">—</strong></div>
+        </div>
+        <div class="card">
+          <div class="card-title"><div><h3>Subscription payment requests</h3><p>Requests are stored in Supabase. Sign in with your approved administrator account to view and review them.</p></div><select class="field" id="bbV20Filter" style="max-width:145px" onchange="bbV20RenderRequests()"><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="refund_due">Refund due</option><option value="all">All requests</option></select></div>
+          <div class="bb-v20-table-wrap" id="bbV20RequestList"><div class="empty"><strong>No records loaded</strong><p>Sign in with your approved administrator account, then refresh.</p></div></div>
+        </div>
+        <p class="tiny muted" style="margin-top:12px">Security note: keep your administrator account private. Verify the actual bank credit before approving; a transfer reference alone is not proof of payment. Anyone with access to your administrator account can view customer payment requests.</p>
       </section>
 </main>
   </div>
@@ -658,7 +727,7 @@ function init(){currency=profile.currency||'NGN';partners=[{name:profile.owner||
 function updateGreeting(){const h=new Date().getHours();const greeting=h<12?'Good morning':h<17?'Good afternoon':'Good evening';document.getElementById('greetingTitle').textContent=greeting+', '+(profile.owner||'there').split(' ')[0]+' 👋'}
 function finishWelcome(){const b=document.getElementById('welcomeBusiness').value.trim();const o=document.getElementById('welcomeOwner').value.trim();const c=document.getElementById('welcomeCategory').value;if(!b||!o){toast('Please enter your business name and your name, or choose Explore demo.');return}profile.business=b;profile.owner=o;profile.category=c;profile.welcomeDone=true;saveProfile();document.getElementById('welcomeScreen').classList.add('hidden');document.getElementById('settingBusiness').value=b;document.getElementById('settingOwner').value=o;document.getElementById('settingCategory').value=c;document.getElementById('promoBusiness').value=b;document.getElementById('topAvatar').textContent=o.charAt(0).toUpperCase();updateGreeting();toast('Your workspace is ready. Welcome to Business Boost AI!')}
 function skipWelcome(){profile.welcomeDone=true;saveProfile();document.getElementById('welcomeScreen').classList.add('hidden');toast('Demo workspace opened. You can personalise it in Settings.')}
-function renderAll(){renderHome();renderProducts();renderOrders();renderCustomers();renderGrowth();renderSubscriptions();renderCoachAccess();renderAdGallery();}
+function renderAll(){renderHome();renderProducts();renderOrders();renderCustomers();renderGrowth();renderSubscriptions();renderCoachAccess();renderAdGallery();if(typeof bbRenderWebsiteProjects==='function')bbRenderWebsiteProjects();if(typeof bbRenderFinances==='function')bbRenderFinances();}
 function renderSalesChart(){const now=new Date();const days=[];const values=[];for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const key=d.toISOString().slice(0,10);days.push(d.toLocaleDateString('en-NG',{weekday:'short'}));values.push(data.orders.filter(o=>o.date===key&&o.status!=='Cancelled'&&o.payment!=='Unpaid').reduce((sum,o)=>sum+num(o.amount),0))}const max=Math.max(1,...values);const coords=values.map((v,i)=>({x:10+i*100,y:150-(v/max)*118}));const path=coords.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' ');const area=path+' L610 180 L10 180 Z';document.getElementById('chartPath').setAttribute('d',path);document.getElementById('chartArea').setAttribute('d',area);const svg=document.querySelector('.chart-wrap svg');const old=svg.querySelector('#chartDots');if(old)old.remove();const ns='http://www.w3.org/2000/svg';const g=document.createElementNS(ns,'g');g.setAttribute('id','chartDots');coords.forEach(p=>{const c=document.createElementNS(ns,'circle');c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('r','4.5');c.setAttribute('fill','#c6adff');c.setAttribute('stroke','#17172c');c.setAttribute('stroke-width','3');g.appendChild(c)});svg.appendChild(g);document.querySelector('.chart-labels').innerHTML=days.map(d=>'<span>'+d+'</span>').join('')}
 
 function focusHomeEntry(kind){
@@ -957,17 +1026,8 @@ function setDemoPlan(tier){
   toast('Preview changed to '+tier.toUpperCase()+'. This is not a purchase or a real subscription.');
 }
 function renderCoachAccess(){
-  const access=hasVipAiAccess();
-  const locked=document.getElementById('coachLockedPanel');
-  const workspace=document.getElementById('coachWorkspace');
-  if(locked) locked.classList.toggle('hidden',access);
-  if(workspace) workspace.classList.toggle('hidden',!access);
-  const message=document.getElementById('adAiAccessMessage');
-  if(message){
-    message.textContent=access
-      ? 'VIP/Premium preview access is enabled in this browser. A real AI design still requires a secure server-side AI connection.'
-      : '🔒 This AI advertisement template tool is available only to VIP and Premium members. View subscriptions to see the plans.';
-  }
+ const locked=document.getElementById('coachLockedPanel'),workspace=document.getElementById('coachWorkspace');
+ if(locked)locked.classList.add('hidden');if(workspace)workspace.classList.add('hidden');
 }
 function askBusinessCoach(){
   if(!hasVipAiAccess()){
@@ -1198,8 +1258,8 @@ function generateAdTemplateWithAI(){
 
 // ===== BUSINESS BOOST AI UPDATE: member benefits, insight tools and optional accounts =====
 // Only the Supabase project URL and anon/public key belong here. NEVER put a service-role key in this file.
-const BB_SUPABASE_URL = 'https://yhbgyybtqgbjgepeiree.supabase.co';
-const BB_SUPABASE_ANON_KEY = 'sb_publishable_z_sS1OPHvQPlsTdnrXvaDQ_Rfm2zpmw';
+const BB_SUPABASE_URL = 'https://rnimlolnhhiefffgvpbg.supabase.co';
+const BB_SUPABASE_ANON_KEY = 'sb_publishable_VfzDV3OjqHXPtA_HWZooOw_LWMPcIWn';
 const BB_AUTH_SESSION_KEY = 'bb_auth_session_v1';
 const BB_AI_CREDIT_KEY = 'bb_ai_extra_credits_v1';
 const BB_AI_USAGE_PREFIX = 'bb_ai_usage_v1_';
@@ -1397,7 +1457,7 @@ function renderDetailedReport(period='week'){
  const extra=document.getElementById('bbPremiumReportExtras');if(extra){if(premium){const products={};r.rows.flatMap(x=>x.orders).forEach(o=>{const k=o.product||'Unspecified';products[k]=(products[k]||0)+num(o.amount)});const top=Object.entries(products).sort((a,b)=>b[1]-a[1])[0];extra.innerHTML=`<strong>Premium analysis</strong><br>Average value per paid order: ${money(totalOrders?totalRevenue/totalOrders:0)}.<br>Highest revenue product in this period: ${top?safe(top[0])+' ('+money(top[1])+')':'No recorded sales'}.<br>Review the strongest and weakest ${period==='week'?'days':period==='month'?'weeks':'months'} before changing prices, stock or advertising.`;}else extra.innerHTML='VIP report: compare the sales totals and order counts across each day, week or month. Premium adds recorded costs, estimated result, average order value and product-level analysis.';}
 }
 
-// ---------- Supabase email OTP, Google account chooser and per-user cloud sync ----------
+// ---------- Supabase email OTP and per-user cloud sync ----------
 function bbAuthApi(path,body){return fetch(BB_SUPABASE_URL.replace(/\/$/,'')+'/auth/v1/'+path,{method:'POST',headers:{'Content-Type':'application/json','apikey':BB_SUPABASE_ANON_KEY},body:JSON.stringify(body)});}
 function bbCloudHeaders(){return {'Content-Type':'application/json','apikey':BB_SUPABASE_ANON_KEY,'Authorization':'Bearer '+bbAuthSession.access_token};}
 async function bbSendEmailOtp(){
@@ -1439,7 +1499,7 @@ async function bbCompleteLogin(session,provider){
   else{await bbCloudSync();}
  }catch(e){bbSetAuthStatus('Signed in, but cloud workspace sync needs setup: '+e.message);toast('Signed in; cloud sync needs attention.');}
  init();renderAll();bbRenderAuthState();
- const email=session.user.email||'your account';bbSetAuthStatus('Signed in with '+(provider==='google'?'Google':'email')+' as '+email+'. Cloud sync is '+(bbSupabaseConfigured()?'configured; check the status after edits.':'not configured')+'.');
+ const email=session.user.email||'your account';bbSetAuthStatus('Signed in with email as '+email+'. Cloud sync is '+(bbSupabaseConfigured()?'configured; check the status after edits.':'not configured')+'.');
 }
 async function bbCloudSync(){
  if(bbAuthSession?.refresh_token){try{await bbRefreshSessionIfNeeded()}catch(e){bbSetAuthStatus('Cloud session expired. Please sign in again.');return false;}}
@@ -1563,6 +1623,7 @@ function renderCoachAccess(){
  if(message)message.textContent=vip?'VIP/Premium preview access is enabled in this browser. A real AI design still requires a secure server-side AI connection.':'The AI advertisement template tool is reserved for VIP and Premium members.';
 }
 function askBusinessCoach(){
+ toast('Business Assistant AI is coming soon.');return;
  if(!hasIncludedAiAccess()){toast('Business Assistant AI is available with VIP Lite, VIP and Premium.');navigate('subscriptions');return;}
  const question=(document.getElementById('coachQuestion')?.value||'').trim();
  if(!question){toast('Enter a business question first.');return;}
@@ -1609,7 +1670,166 @@ function renderDetailedReport(period='week'){
 }
 
 
-init();bbRenderSaved();updateAdTemplatePreview();renderSubscriptions();renderCoachAccess();renderAdGallery();bbInitAuth();
+
+// Multi-website project workspace (local prototype storage; live collection requires backend setup).
+const BB_WEBSITE_STORE='bb_website_projects_v1';
+const BB_EXPENSE_STORE='bb_manual_expenses_v1';
+let bbWebsiteProjects=bbLoadLocal(BB_WEBSITE_STORE,[]);
+let bbSelectedWebsite=bbWebsiteProjects.length?bbWebsiteProjects[0].id:null;
+let bbManualExpenses=bbLoadLocal(BB_EXPENSE_STORE,[]);
+function bbLoadLocal(key,fallback){try{const v=JSON.parse(localStorage.getItem(key)||'null');return Array.isArray(v)?v:fallback}catch(e){return fallback}}
+function bbSaveLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){toast('Could not save on this device. Check available storage.')}}
+function bbProjectId(){return 'bbwp_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8)}
+function bbShowWebsiteForm(){const f=document.getElementById('bbWebsiteForm');if(f)f.style.display='block';document.getElementById('bbWebsiteName')?.focus()}
+function bbHideWebsiteForm(){const f=document.getElementById('bbWebsiteForm');if(f)f.style.display='none'}
+function bbAddWebsiteProject(){
+ const name=(document.getElementById('bbWebsiteName')?.value||'').trim(),raw=(document.getElementById('bbWebsiteUrl')?.value||'').trim(),type=document.getElementById('bbWebsiteType')?.value||'Other';
+ if(!name||!raw){toast('Enter a project name and website URL.');return}
+ let url;try{url=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw);if(!['http:','https:'].includes(url.protocol))throw 0}catch(e){toast('Enter a valid website address.');return}
+ if(bbWebsiteProjects.some(p=>p.url.toLowerCase()===url.href.toLowerCase())){toast('That website is already in your project list.');return}
+ const p={id:bbProjectId(),name,url:url.href,type,createdAt:new Date().toISOString()};
+ bbWebsiteProjects.unshift(p);bbSelectedWebsite=p.id;bbSaveLocal(BB_WEBSITE_STORE,bbWebsiteProjects);bbHideWebsiteForm();
+ ['bbWebsiteName','bbWebsiteUrl'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
+ bbRenderWebsiteProjects();toast('Website project created. Live analytics require backend setup.');
+}
+function bbSelectWebsite(id){bbSelectedWebsite=id;bbRenderWebsiteProjects()}
+function bbDeleteWebsite(id){if(!confirm('Delete this website project from this device?'))return;bbWebsiteProjects=bbWebsiteProjects.filter(p=>p.id!==id);if(bbSelectedWebsite===id)bbSelectedWebsite=bbWebsiteProjects[0]?.id||null;bbSaveLocal(BB_WEBSITE_STORE,bbWebsiteProjects);bbRenderWebsiteProjects()}
+function bbRenderWebsiteProjects(){
+ const list=document.getElementById('bbWebsiteList'),detail=document.getElementById('bbWebsiteDetail'),count=document.getElementById('bbWebsiteCount');if(!list||!detail)return;
+ if(count)count.textContent=bbWebsiteProjects.length+' project'+(bbWebsiteProjects.length===1?'':'s');
+ list.innerHTML=bbWebsiteProjects.length?bbWebsiteProjects.map(p=>`<button class="bb-project-item ${p.id===bbSelectedWebsite?'active':''}" onclick="bbSelectWebsite('${p.id}')"><strong>${safe(p.name)}</strong><small>${safe(p.url)}</small><br><span class="bb-status">● Tracking setup required</span></button>`).join(''):'<div class="muted">No website projects yet. Add your first website.</div>';
+ const p=bbWebsiteProjects.find(x=>x.id===bbSelectedWebsite);
+ if(!p){detail.innerHTML='<div class="bb-empty"><div class="bb-empty-icon">🌐</div><h3>No project selected</h3><p>Add a website project to start building its individual analytics dashboard.</p><button class="btn primary" onclick="bbShowWebsiteForm()">＋ Add website project</button></div>';return}
+ const snippet=`<!-- Business Boost AI tracking: ${p.name} -->\n<!-- Project ID: ${p.id} -->\n<script async src="https://YOUR-TRACKING-DOMAIN.example/bb-tracker.js" data-project-id="${p.id}"><\/script>`;
+ detail.innerHTML=`<div class="card-title"><div><div class="eyebrow">${safe(p.type)}</div><h3>${safe(p.name)}</h3><a href="${safe(p.url)}" target="_blank" rel="noopener">${safe(p.url)} ↗</a></div><button class="btn small-btn danger" onclick="bbDeleteWebsite('${p.id}')">Delete project</button></div>
+ <div class="bb-project-metrics"><div class="bb-project-metric"><span>Visitors</span><strong>—</strong></div><div class="bb-project-metric"><span>Active users</span><strong>—</strong></div><div class="bb-project-metric"><span>Returning users</span><strong>—</strong></div><div class="bb-project-metric"><span>Tracked revenue</span><strong>—</strong></div></div>
+ <div class="bb-note">Analytics are not connected yet. Dashes are intentional: this prototype does not fabricate visitor or payment figures. A secure tracking API, database tables, and payment integrations must be deployed before live figures appear.</div>
+ <div style="margin-top:18px"><h4>Unique project tracking ID</h4><div class="bb-code">${p.id}</div><h4 style="margin-top:15px">Installation code template</h4><div class="bb-code">${safe(snippet)}</div><button class="btn" style="margin-top:10px" onclick="GenUICopyBB('${p.id}')">Copy project ID</button></div>
+ <div style="margin-top:18px"><h4>Project activity</h4><p class="muted">Once the tracking service is deployed, this area will show visits, returning visitors, popular pages, traffic sources and conversion events for <strong>${safe(p.name)}</strong> only.</p></div>`;
+}
+function GenUICopyBB(value){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(value).then(()=>toast('Project ID copied.')).catch(()=>toast('Copy was unavailable.'))}else toast('Select and copy the project ID manually.')}
+function bbAddExpense(){
+ const name=(document.getElementById('bbExpenseName')?.value||'').trim(),amount=Number(document.getElementById('bbExpenseAmount')?.value),category=document.getElementById('bbExpenseCategory')?.value||'Other',date=document.getElementById('bbExpenseDate')?.value||new Date().toISOString().slice(0,10);
+ if(!name||!Number.isFinite(amount)||amount<=0){toast('Enter an expense name and a valid amount.');return}
+ bbManualExpenses.unshift({id:Date.now(),name,amount,category,date});bbSaveLocal(BB_EXPENSE_STORE,bbManualExpenses);document.getElementById('bbExpenseName').value='';document.getElementById('bbExpenseAmount').value='';bbRenderFinances();toast('Expense recorded on this device.');
+}
+function bbRenderFinances(){
+ const rev=(data?.orders||[]).filter(o=>o.status!=='Cancelled'&&o.payment!=='Unpaid').reduce((s,o)=>s+num(o.amount),0),cost=bbManualExpenses.reduce((s,e)=>s+e.amount,0);
+ const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=money(v)};
+ set('bbFinRevenue',rev);set('bbFinExpenses',cost);set('bbFinNet',rev-cost);
+ const list=document.getElementById('bbExpenseList');if(list)list.innerHTML=bbManualExpenses.length?bbManualExpenses.map(e=>`<div class="bb-expense-row"><div><strong>${safe(e.name)}</strong><div class="tiny muted">${safe(e.category)} · ${safe(e.date)}</div></div><strong>${money(e.amount)}</strong></div>`).join(''):'<p class="muted">No expenses recorded yet.</p>';
+}
+
+
+// ===== V.2.0 subscription payment review — Supabase =====
+let bbV20Requests = [];
+const bbV20Amounts={'vip-lite':1000,'vip':5000,'premium':15000};
+function bbV20UpdateAmount(){const plan=document.getElementById('bbV20Plan')?.value||'vip-lite';const el=document.getElementById('bbV20Amount');if(el)el.value=bbV20Amounts[plan]||1000;}
+function bbV20StartPlan(plan){if(!bbV20Amounts[plan])return;const select=document.getElementById('bbV20Plan');if(select)select.value=plan;bbV20UpdateAmount();navigate('subscriptions');setTimeout(()=>{const card=document.getElementById('bbV20PaymentCard');if(card){card.scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});card.setAttribute('tabindex','-1');card.focus({preventScroll:true});}},180);toast('Plan selected. The bank account details and payment form are ready.');}
+async function bbV20CopyAccount(){try{await navigator.clipboard.writeText('8135251112');toast('Account number copied.');}catch(e){const t=document.createElement('textarea');t.value='8135251112';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('Account number copied.');}}
+function bbV20ApiHeaders(admin=false){
+ const h={'Content-Type':'application/json','apikey':BB_SUPABASE_ANON_KEY};
+ if(bbAuthSession?.access_token)h.Authorization='Bearer '+bbAuthSession.access_token;
+ else h.Authorization='Bearer '+BB_SUPABASE_ANON_KEY;
+ return h;
+}
+let bbV20Submitting=false;
+async function bbV20SubmitPayment(){
+ const form=document.getElementById('bbV20PaymentForm');
+ const status=document.getElementById('bbV20SubmitStatus');
+ const submitButton=form?.querySelector('button[type="submit"]');
+ if(bbV20Submitting||!form)return;
+ if(!form.reportValidity())return;
+ const plan=document.getElementById('bbV20Plan').value;
+ const payload={
+  customer_name:document.getElementById('bbV20CustomerName').value.trim(),
+  customer_email:(document.getElementById('bbV20CustomerEmail').value||'').trim().toLowerCase()||bbAuthSession?.user?.email||null,
+  user_id:bbAuthSession?.user?.id||null,
+  plan,amount_ngn:bbV20Amounts[plan],
+  sender_name:document.getElementById('bbV20Sender').value.trim(),
+  transfer_reference:document.getElementById('bbV20Reference').value.trim(),
+  status:'pending'
+ };
+ if(!payload.customer_name||payload.customer_name.length<2||!payload.sender_name||payload.sender_name.length<2||!payload.transfer_reference||payload.transfer_reference.length<3){toast('Enter your name, sender account name and a transfer reference of at least 3 characters.');return;}
+ try{
+  if(!bbSupabaseConfigured())throw new Error('Supabase is not configured. Check the project URL and publishable key.');
+  if(bbAuthSession?.refresh_token)await bbRefreshSessionIfNeeded();
+  bbV20Submitting=true;
+  if(submitButton){submitButton.disabled=true;submitButton.textContent='Sending…';}
+  if(status)status.textContent='Sending your request to v.2.0…';
+  const response=await fetch(BB_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/bb_subscription_payment_requests',{
+   method:'POST',headers:{...bbV20ApiHeaders(false),'Prefer':'return=minimal'},body:JSON.stringify(payload)
+  });
+  if(!response.ok){
+   const raw=await response.text();let detail=raw;
+   try{const parsed=JSON.parse(raw);detail=parsed.message||parsed.details||parsed.hint||parsed.code||raw;}catch(e){}
+   if(response.status===401||response.status===403)throw new Error('Supabase denied this submission. Run the V2.0 payment permission SQL in Supabase SQL Editor, then retry.');
+   throw new Error('Supabase rejected the request ('+response.status+'): '+String(detail).slice(0,220));
+  }
+  form.reset();bbV20UpdateAmount();
+  if(status)status.textContent='Successfully submitted to v.2.0. Your payment request is pending administrator review.';
+  toast('Payment request sent to v.2.0.');
+ }catch(error){
+  if(status)status.textContent='Not submitted: '+error.message;
+  toast(error.message);
+ }finally{
+  bbV20Submitting=false;
+  if(submitButton){submitButton.disabled=false;submitButton.textContent='Submit payment for approval';}
+ }
+}
+async function bbV20IsAdmin(){
+ if(!bbAuthSession?.access_token)return false;
+ try{
+  await bbRefreshSessionIfNeeded();
+  const r=await fetch(BB_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/bb_admin_users?select=user_id&user_id=eq.'+encodeURIComponent(bbAuthSession.user.id),{headers:bbV20ApiHeaders(true)});
+  if(!r.ok)return false;const rows=await r.json();return Array.isArray(rows)&&rows.length>0;
+ }catch(e){return false;}
+}
+async function bbV20LoadRequests(){
+ const notice=document.getElementById('bbV20AdminNotice'),list=document.getElementById('bbV20RequestList');
+ if(notice)notice.textContent='Checking your Supabase administrator access…';
+ if(!await bbV20IsAdmin()){
+  const message='Sign in with the approved administrator account using the Account page, then return here and press Refresh. The signed-in user must also be added to bb_admin_users in Supabase.';
+  if(notice)notice.textContent=message;
+  if(list)list.innerHTML='<div class="empty"><strong>Administrator sign-in required</strong><p>'+safe(message)+'</p></div>';
+  return;
+ }
+ try{
+  const url=BB_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/bb_subscription_payment_requests?select=*&order=submitted_at.desc';
+  const r=await fetch(url,{headers:bbV20ApiHeaders(true)}),body=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(body.message||body.details||'Could not load Supabase payment requests ('+r.status+').');
+  bbV20Requests=Array.isArray(body)?body:[];
+  if(notice)notice.textContent='Connected to Supabase. Verify each bank credit before approving.';
+  bbV20RenderRequests();
+ }catch(e){if(notice)notice.textContent=e.message;if(list)list.innerHTML='<div class="empty"><strong>Could not load payment requests</strong><p>'+safe(e.message)+'</p></div>';}
+}
+function bbV20EffectiveStatus(x){if(x.status==='pending'&&Date.now()-new Date(x.submitted_at).getTime()>=86400000)return 'refund_due';return x.status;}
+function bbV20RenderRequests(){
+ const filter=document.getElementById('bbV20Filter')?.value||'pending';
+ const pending=bbV20Requests.filter(x=>bbV20EffectiveStatus(x)==='pending'),approved=bbV20Requests.filter(x=>x.status==='approved'),due=bbV20Requests.filter(x=>bbV20EffectiveStatus(x)==='refund_due');
+ const amount=pending.reduce((s,x)=>s+Number(x.amount_ngn||0),0);
+ const pc=document.getElementById('bbV20PendingCount'),ac=document.getElementById('bbV20ApprovedCount'),am=document.getElementById('bbV20PendingAmount');
+ if(pc)pc.textContent=String(pending.length+due.length);if(ac)ac.textContent=String(approved.length);if(am)am.textContent='₦'+amount.toLocaleString('en-NG');
+ const rows=filter==='all'?bbV20Requests:bbV20Requests.filter(x=>bbV20EffectiveStatus(x)===filter);
+ const list=document.getElementById('bbV20RequestList');if(!list)return;
+ if(!rows.length){list.innerHTML='<div class="empty"><strong>No '+safe(filter==='all'?'payment':filter)+' requests</strong><p>New submissions will appear here after customers submit their payment details.</p></div>';return;}
+ list.innerHTML='<table class="bb-v20-table"><thead><tr><th>Customer / submitted</th><th>Plan</th><th>Amount</th><th>Transfer details</th><th>24-hour deadline / status</th><th>Action</th></tr></thead><tbody>'+rows.map(x=>{
+  const submitted=new Date(x.submitted_at),dueAt=new Date(submitted.getTime()+86400000),st=bbV20EffectiveStatus(x),refund=Number(x.amount_ngn||0)*.5;
+  return '<tr><td><strong>'+safe(x.customer_name)+'</strong><div class="tiny muted">'+safe(x.customer_email||'No email')+'</div><div class="tiny muted">'+submitted.toLocaleString('en-NG')+'</div><div class="tiny muted">ID: '+safe(x.id)+'</div></td><td>'+safe(x.plan)+'</td><td>₦'+Number(x.amount_ngn||0).toLocaleString('en-NG')+'</td><td><strong>'+safe(x.sender_name)+'</strong><div class="tiny muted">Ref: '+safe(x.transfer_reference)+'</div></td><td><div class="bb-v20-status '+safe(st)+'">'+safe(st.toUpperCase())+'</div><div class="tiny muted">Deadline: '+dueAt.toLocaleString('en-NG')+'</div>'+(st==='refund_due'?'<div class="tiny" style="color:#ffd36c">50% refund due: ₦'+refund.toLocaleString('en-NG')+'</div>':'')+(x.refund_sent_at?'<div class="tiny muted">Refund marked sent</div>':'')+'</td><td>'+(st==='pending'?'<div class="bb-v20-actions"><button class="btn primary" onclick="bbV20Review(\''+safe(x.id)+'\',\'approved\')">Approve</button><button class="btn" onclick="bbV20Review(\''+safe(x.id)+'\',\'rejected\')">Reject</button></div>':st==='refund_due'&&!x.refund_sent_at?'<button class="btn" onclick="bbV20MarkRefundSent(\''+safe(x.id)+'\')">Mark refund sent</button>':'<span class="tiny muted">Reviewed</span>')+'</td></tr>';
+ }).join('')+'</tbody></table>';
+}
+async function bbV20Review(id,status){
+ const request=bbV20Requests.find(x=>x.id===id);if(!request||bbV20EffectiveStatus(request)!=='pending')return;
+ if(!confirm((status==='approved'?'Approve':'Reject')+' this '+request.plan+' request? Verify the bank credit first.'))return;
+ try{const r=await fetch(BB_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/bb_subscription_payment_requests?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{...bbV20ApiHeaders(true),'Prefer':'return=minimal'},body:JSON.stringify({status,reviewed_at:new Date().toISOString(),reviewed_by:bbAuthSession.user.id})});if(!r.ok)throw new Error((await r.text()).slice(0,300));toast(status==='approved'?'Request approved.':'Request rejected.');await bbV20LoadRequests();}catch(e){toast('Review failed: '+e.message);}
+}
+async function bbV20MarkRefundSent(id){
+ if(!confirm('Confirm that the 50% refund has actually been transferred?'))return;
+ try{const r=await fetch(BB_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/bb_subscription_payment_requests?id=eq.'+encodeURIComponent(id),{method:'PATCH',headers:{...bbV20ApiHeaders(true),'Prefer':'return=minimal'},body:JSON.stringify({refund_sent_at:new Date().toISOString()})});if(!r.ok)throw new Error((await r.text()).slice(0,300));toast('Refund marked as sent.');await bbV20LoadRequests();}catch(e){toast('Refund update failed: '+e.message);}
+}
+const bbV20OriginalNavigate=window.navigate;window.navigate=function(page){if(typeof bbV20OriginalNavigate==='function')bbV20OriginalNavigate(page);if(page==='v20')bbV20LoadRequests();};
+
+init();bbRenderWebsiteProjects();bbRenderFinances();bbRenderSaved();updateAdTemplatePreview();renderSubscriptions();renderCoachAccess();renderAdGallery();bbInitAuth();
 </script>
 </body>
 </html>
