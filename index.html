@@ -254,6 +254,11 @@ button{touch-action:manipulation}
           <button class="quick-action" onclick="focusHomeEntry('sale')"><span class="qa-icon">🛒</span><strong>Record sale</strong><span>Save a customer sale</span></button>
           <button class="quick-action" onclick="navigate('growth')"><span class="qa-icon">▥</span><strong>View reports</strong><span>Understand your sales</span></button>
         </div>
+        <div class="card" id="bbHomeReferralCard" style="margin:18px 0;border:1px solid rgba(139,92,246,.35);background:linear-gradient(135deg,rgba(91,55,160,.22),rgba(18,23,42,.96))">
+          <div class="card-title"><div><div class="eyebrow">INVITE · SHARE · EARN</div><h3>Get 7 days of VIP Lite free</h3><p>Share your personal referral link with interested people. To qualify for the 7-day VIP Lite reward, record one different friend each day for 7 consecutive days. Submit your progress for review; rewards are activated only after verification.</p></div><span class="badge">7-DAY REFERRAL</span></div>
+          <p style="line-height:1.6">“Want to understand your sales, promote your business and reduce avoidable losses? Try Business Boost AI and organise your business in one place.”</p>
+          <div class="row" style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" type="button" onclick="copyBusinessBoostReferral()">Copy referral message</button><button class="btn" type="button" onclick="shareBusinessBoostReferral()">Share on WhatsApp</button><button class="btn ghost" type="button" onclick="navigate('subscriptions')">View referral challenge</button></div>
+        </div>
         <div class="home-entry-grid" id="homeEntrySections">
           <section class="home-entry-card" id="homeSaleEntry" aria-labelledby="homeSaleTitle">
             <div class="home-entry-head">
@@ -368,7 +373,7 @@ button{touch-action:manipulation}
           <div><div class="eyebrow">Choose the tools your business needs</div><h1>Subscriptions ♛</h1><p>Explore Free, VIP Lite, VIP and Premium membership options.</p></div>
           <span class="pill" id="currentPlanBadge">CURRENT PREVIEW: FREE</span>
         </div>
-        <div class="notice" style="margin-bottom:16px"><strong>Manual bank transfer subscription</strong><br>Select a paid plan, transfer the exact amount to the account below, then submit your transfer details. Your subscription remains pending until the operator checks the bank account and approves it.</div>
+        <div class="notice" style="margin-bottom:16px"><strong>Manual bank transfer subscription</strong><br>Select a paid plan, transfer the exact amount, then press “I have paid” on that plan and submit your details. Your subscription stays pending until the provider verifies the payment and approves it.<br><strong>After paying, message the provider on WhatsApp: <a href="https://wa.me/2348106909641" target="_blank" rel="noopener">08106909641</a></strong> with your payment confirmation. Never share your banking PIN or OTP.</div>
 
         <div class="card" id="bbV20PaymentCard" style="margin:16px 0">
           <div class="card-title"><div><div class="eyebrow">BANK TRANSFER DETAILS</div><h3>Pay for your subscription</h3><p>After selecting a plan, transfer the exact amount and submit the details below.</p></div></div>
@@ -380,6 +385,8 @@ button{touch-action:manipulation}
               <div class="form-field"><label for="bbV20Plan">Subscription plan</label><select class="field" id="bbV20Plan" required onchange="bbV20UpdateAmount()"><option value="vip-lite">VIP Lite — ₦1,000</option><option value="vip">VIP — ₦5,000</option><option value="premium">Premium — ₦15,000</option></select></div>
               <div class="form-field"><label for="bbV20Amount">Amount to transfer (₦)</label><input class="field" id="bbV20Amount" type="number" readonly value="1000"></div>
               <div class="form-field"><label for="bbV20Sender">Name on sending bank account</label><input class="field" id="bbV20Sender" maxlength="120" required placeholder="Sender account name"></div>
+              <div class="form-field"><label for="bbV20WhatsApp">Your WhatsApp number</label><input class="field" id="bbV20WhatsApp" type="tel" inputmode="tel" maxlength="25" required placeholder="e.g. 08012345678"></div>
+              <div class="form-field"><label for="bbV20RecipientName">Recipient name shown by your bank</label><input class="field" id="bbV20RecipientName" maxlength="120" required placeholder="Name shown before transfer"></div>
               <div class="form-field" style="grid-column:1/-1"><label for="bbV20Reference">Transfer reference / narration</label><input class="field" id="bbV20Reference" maxlength="160" required placeholder="Enter transfer reference after paying"></div>
             </div>
             <div class="row" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px"><button class="btn primary" type="submit">Submit payment for approval</button><span class="tiny muted" id="bbV20SubmitStatus">Choose a plan, transfer, then submit your details.</span></div>
@@ -396,17 +403,17 @@ button{touch-action:manipulation}
             <div class="eyebrow">GET STARTED</div><h3>VIP Lite</h3><span class="plan-active-marker" id="planStatusVipLite" hidden>VIP Lite active · preview</span><div class="plan-price">₦1,000 <span class="tiny muted">/ month</span></div>
             <ul><li>Free plan benefits</li><li>10 Business Assistant AI requests per month</li><li>Connected business channels when configured</li><li>Ad-free member experience</li><li>Alternative unlock: one rewarded ad plus one referral invitation to a different new person each day for 7 days</li><li>Or pay ₦1,000 for one month of VIP Lite, once secure checkout is connected</li></ul>
             <button class="btn" type="button" onclick="setDemoPlan('vip-lite')">Preview VIP Lite</button>
-            <button class="btn primary" type="button" style="margin-top:8px" onclick="bbV20StartPlan('vip-lite')">Pay ₦1,000 for VIP Lite</button>
+            <button class="btn primary" type="button" style="margin-top:8px" onclick="bbV20StartPlan('vip-lite')">I have paid · ₦1,000</button>
           </article>
           <article class="plan-card featured" id="plan-vip">
             <div class="eyebrow">POPULAR</div><h3>VIP</h3><span class="plan-active-marker" id="planStatusVip" hidden>VIP active · preview</span><div class="plan-price">₦5,000 <span class="tiny muted">/ month</span></div>
             <ul><li>VIP Lite benefits</li><li>Business AI Coach</li><li>VIP-only AI advertisement template tool</li><li>6 VIP marketing toolkits: Campaign Planner, Copy & Caption Generator, Creative Brief Generator, Social Content Calendar, Offer & Promotion Builder and Brand Voice Assistant</li><li>100 monthly AI requests</li><li>Improve your sales advice: business scan across dashboard, products, customers and orders</li><li>Weekly, monthly and yearly sales comparison reports</li><li>Deeper business insights</li><li>Ad-free member experience</li></ul>
-            <button class="btn" type="button" onclick="setDemoPlan('vip')">Preview VIP</button><button class="btn primary" type="button" style="margin-top:8px" onclick="bbV20StartPlan('vip')">Pay ₦5,000 for VIP</button>
+            <button class="btn" type="button" onclick="setDemoPlan('vip')">Preview VIP</button><button class="btn primary" type="button" style="margin-top:8px" onclick="bbV20StartPlan('vip')">I have paid · ₦5,000</button>
           </article>
           <article class="plan-card" id="plan-premium">
             <div class="eyebrow">FULL TOOLKIT</div><h3>Premium</h3><span class="plan-active-marker" id="planStatusPremium" hidden>Premium active · preview</span><div class="plan-price">₦15,000 <span class="tiny muted">/ month</span></div>
             <ul><li>VIP and VIP Lite benefits</li><li>Business AI Coach</li><li>All 14 AI marketing toolkits</li><li>400 monthly AI requests</li><li>Advanced planning and insights</li><li>Premium reports with recorded costs, estimated net result, average order value and product-level analysis</li><li>Ad-free member experience</li></ul>
-            <button class="btn" type="button" onclick="setDemoPlan('premium')">Preview Premium</button><button class="btn primary" type="button" style="margin-top:8px" onclick="bbV20StartPlan('premium')">Pay ₦15,000 for Premium</button>
+            <button class="btn" type="button" onclick="setDemoPlan('premium')">Preview Premium</button><button class="btn primary" type="button" style="margin-top:8px" onclick="bbV20StartPlan('premium')">I have paid · ₦15,000</button>
           </article>
         </div>
         <div class="card" style="margin-top:18px">
@@ -421,19 +428,16 @@ button{touch-action:manipulation}
         </div>
         <div class="card" id="aiUsageSummary" style="margin-top:18px"></div>
         <div class="card" style="margin-top:18px">
-          <div class="card-title"><div><h3>VIP Lite · 7-day ad + referral challenge</h3><p>Complete both tasks on each of seven consecutive days: one rewarded ad and one invitation sent to a different new person.</p></div><span class="badge">VIP LITE</span></div>
+          <div class="card-title"><div><h3>VIP Lite · 7-day referral challenge</h3><p>Share your referral invitation with one different friend each day for seven consecutive days. After day seven, submit your reward request for provider review.</p></div><span class="badge">7 DAYS</span></div>
           <div class="stat-value" id="vipLiteProgressText">0 / 7 days</div>
           <div class="progress"><span id="vipLiteProgressBar" style="width:0%"></span></div>
-          <div class="notice" style="margin-top:14px"><strong>Your referral code</strong><div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><code id="vipLiteReferralCode" style="font-size:18px;font-weight:850;letter-spacing:.12em">BB------</code><button class="btn small-btn" type="button" onclick="copyVipLiteReferralCode()">Copy code</button></div><p class="tiny muted" style="margin:7px 0 0">Give this code to a new person in your invitation. Do not send unwanted messages.</p></div>
+          <div class="notice" style="margin-top:14px"><strong>Your personal referral link</strong><div class="row" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><code id="vipLiteReferralLink" style="font-size:13px;font-weight:750;overflow-wrap:anywhere">https://business-boost-ai-27.vercel.app/</code><button class="btn small-btn" type="button" onclick="copyVipLiteReferralLink()">Copy referral link</button><button class="btn small-btn" type="button" onclick="copyBusinessBoostReferral()">Copy invite message</button><button class="btn small-btn" type="button" onclick="shareBusinessBoostReferral()">Share on WhatsApp</button></div><p class="tiny muted" style="margin:7px 0 0">Share your link with people who may be interested. You can choose different WhatsApp chats whenever you share. For the 7-day VIP Lite reward, open one invitation to a different friend each day. Progress is recorded when WhatsApp opens; actual delivery cannot be verified.</p></div>
           <div class="form-grid" style="margin-top:14px">
-            <div class="form-field full"><label for="vipLiteReferralPhone">New person's WhatsApp number</label><input class="field" id="vipLiteReferralPhone" type="tel" inputmode="tel" placeholder="e.g. 08012345678" autocomplete="off"><span class="tiny muted">Each of the seven days must use a different person's number.</span></div>
-            <div class="form-field full"><button class="btn" type="button" onclick="shareVipLiteReferral()">Share today's referral invitation on WhatsApp</button></div>
-            <div class="form-field full"><button class="btn" type="button" onclick="confirmVipLiteReferralSent()">I have sent today's referral invitation</button></div>
+            <div class="form-field full"><label for="vipLiteReferralPhone">Friend's WhatsApp number</label><input class="field" id="vipLiteReferralPhone" type="tel" inputmode="tel" placeholder="e.g. 08012345678" autocomplete="off"><span class="tiny muted">Use a different friend on each of the seven days.</span></div>
+            <div class="form-field full"><button class="btn primary" type="button" onclick="shareVipLiteReferral()">Send today's invitation through WhatsApp</button></div>
           </div>
           <p class="tiny muted" id="vipLiteReferralStatus" style="margin-top:10px">No referral invitation has been recorded for today.</p>
-          <button class="btn primary" type="button" style="margin-top:10px" onclick="simulateVipLiteAdReward()">▶ Test today's rewarded-ad completion (demo only)</button>
-          <p class="tiny muted" id="vipLiteProgressNote" style="margin-top:10px">The ad button is a test control only. A real rewarded advertisement and its completion receipt must be verified by an ad provider and secure server before launch.</p>
-          <p class="tiny muted" style="margin-top:8px">This prototype can open WhatsApp and record your confirmation, but it cannot independently prove that a new person received the message or that a real ad was watched. Do not use this local demo progress as proof of a paid membership.</p>
+          <p class="tiny muted" id="vipLiteProgressNote" style="margin-top:10px">Your daily confirmations are recorded on this device. After seven days, submit a reward request; the provider must verify it before VIP Lite is activated.</p>
         </div>
       </section>
 
@@ -941,19 +945,19 @@ function renderSubscriptions(){
   const text=document.getElementById('vipLiteProgressText');
   const bar=document.getElementById('vipLiteProgressBar');
   const note=document.getElementById('vipLiteProgressNote');
-  const code=document.getElementById('vipLiteReferralCode');
+  const referralLink=document.getElementById('vipLiteReferralLink');
   const status=document.getElementById('vipLiteReferralStatus');
   const day=(reward.days||[]).find(x=>x.date===localCalendarDate());
   if(text) text.textContent=count+' / 7 days';
   if(bar) bar.style.width=(count/7*100)+'%';
-  if(code)code.textContent=ensureVipLiteReferralCode();
+  if(referralLink)referralLink.textContent=getBusinessBoostReferralLink();
   if(status){
-    const ad=!!(day&&day.adWatched),ref=!!(day&&day.referralConfirmed);
-    status.textContent='Today: '+(ad?'✓ demo ad step recorded':'○ ad step pending')+' · '+(ref?'✓ referral sent confirmation recorded':'○ referral invitation pending');
+    const ref=!!(day&&day.referralConfirmed);
+    status.textContent='Today: '+(ref?'✓ referral invitation confirmation recorded':'○ referral invitation pending');
   }
   if(note) note.textContent=count>=7
-    ? 'Seven daily demo steps completed. VIP Lite preview can be selected in this browser only; no real membership has been issued.'
-    : 'Complete both steps today. The ad control is a demo only; live ad completion must be verified by a connected provider and secure server.';
+    ? 'Seven daily referral confirmations recorded on this device. Submit a reward request for provider review; VIP Lite is not active until approved.'
+    : 'Open one WhatsApp invitation to a different friend each day for seven consecutive days. Progress increases when the WhatsApp message is prepared; the website cannot verify that it was actually sent.';
 }
 function shareVipLiteReferral(){
   const input=document.getElementById('vipLiteReferralPhone');
@@ -968,50 +972,73 @@ function shareVipLiteReferral(){
   day.referralPhone=phone;day.referralOpened=true;
   saveVipLiteRewardRecord(record);
   const code=ensureVipLiteReferralCode();
-  const message='Hello! I am inviting you to try Business Boost AI, a business organisation app. You can enter my referral code '+code+' when referral registration is available. This is an invitation, not a purchase request.';
+  const message=businessBoostReferralMessage();
   const url='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
   const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.style.display='none';document.body.appendChild(link);link.click();link.remove();
   const status=document.getElementById('vipLiteReferralStatus');
-  if(status)status.textContent='WhatsApp invitation prepared for '+original+'. Send it in WhatsApp, then return here and tap “I have sent today’s referral invitation”.';
+  if(status)status.textContent='WhatsApp opened for '+original+'. Your daily invitation progress is being recorded.';
+  // Record the daily invitation immediately after opening the WhatsApp composer.
+  // WhatsApp does not expose delivery confirmation to this website.
+  confirmVipLiteReferralSent();
 }
-function confirmVipLiteReferralSent(){
+async function confirmVipLiteReferralSent(){
   const input=document.getElementById('vipLiteReferralPhone');
   const phone=normalizedReferralPhone(input?.value||'');
   const record=getVipLiteRewardRecord();
   const day=(record.days||[]).find(x=>x.date===localCalendarDate());
-  if(!day||!day.referralOpened||!phone||phone!==day.referralPhone){toast('First enter a new person’s number and open the WhatsApp invitation for today.');return;}
-  if((record.days||[]).some(d=>d.date!==day.date&&d.referralConfirmed&&d.referralPhone===phone)){toast('This person was already used for another day. Use a different new person.');return;}
-  day.referralConfirmed=true;
-  saveVipLiteRewardRecord(record);
-  completeVipLiteDailyStep(record,day);
-}
-function simulateVipLiteAdReward(){
-  const record=getVipLiteRewardRecord();
-  const day=getVipLiteTodayRecord(record);
-  if(day.adWatched){toast('Today’s demo ad step is already recorded.');return;}
-  day.adWatched=true;
-  saveVipLiteRewardRecord(record);
-  completeVipLiteDailyStep(record,day);
-  if(!day.referralConfirmed)toast('Demo ad step recorded. You still need to send and confirm today’s referral invitation.');
+  if(!day||!day.referralOpened||!phone||phone!==day.referralPhone){toast('First open today’s WhatsApp invitation, then return here.');return;}
+  if(!bbAuthSession?.user?.id){toast('Please sign in before recording referral progress so it can be saved to Supabase.');return;}
+  if((record.days||[]).some(d=>d.date!==day.date&&d.referralConfirmed&&d.referralPhone===phone)){toast('Use a different friend for each day.');return;}
+  try{
+    const activity={user_id:bbAuthSession.user.id,referral_code:ensureVipLiteReferralCode(),friend_whatsapp:phone,activity_date:day.date};
+    const saved=await fetch(BB_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/bb_referral_activity',{method:'POST',headers:{...bbV20ApiHeaders(false),'Prefer':'return=minimal'},body:JSON.stringify(activity)});
+    if(!saved.ok){const detail=(await saved.text()).slice(0,220);if(saved.status!==409)throw new Error(detail||'Could not save referral activity');}
+  }catch(e){toast('Referral progress was not saved to Supabase: '+e.message);return;}
+  day.referralConfirmed=true;saveVipLiteRewardRecord(record);completeVipLiteDailyStep(record,day);
+  if(record.count>=7){
+    try{
+      const payload={user_id:bbAuthSession.user.id,referral_code:ensureVipLiteReferralCode(),days_completed:7,status:'pending'};
+      const r=await fetch(BB_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/bb_referral_reward_requests?on_conflict=user_id',{method:'POST',headers:{...bbV20ApiHeaders(false),'Prefer':'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify(payload)});
+      if(!r.ok)throw new Error((await r.text()).slice(0,220));
+      const note=document.getElementById('vipLiteProgressNote');if(note)note.textContent='Your 7-day VIP Lite reward request was submitted for provider review. It will remain pending until approved.';
+      toast('Seven-day reward request submitted for review.');
+    }catch(e){toast('Progress saved on this device, but reward request could not be submitted: '+e.message);}
+  }else if(record.count>=7){
+    toast('Seven days recorded. Sign in to submit your reward request for review.');
+  }
 }
 function completeVipLiteDailyStep(record,day){
-  if(day.adWatched&&day.referralConfirmed&&!day.completed){
+  if(day.referralConfirmed&&!day.completed){
     day.completed=true;
     const yesterday=yesterdayCalendarDate();
     record.count=record.lastDate===yesterday?Math.min(7,(Number(record.count)||0)+1):1;
     record.lastDate=day.date;
     saveVipLiteRewardRecord(record);
-    if(record.count>=7&&getCurrentPlan()==='free'){
-      profile.demoPlan='vip-lite';saveProfile();
-      toast('Seven daily demo steps completed. VIP Lite preview selected; this is not a real subscription.');
-    }else toast('Today’s demo ad and referral steps are both recorded: '+record.count+' / 7 days.');
+    if(record.count>=7)toast('Seven referral days recorded. Submit your reward request for review.');
+    else toast('Today’s referral invitation recorded: '+record.count+' / 7 days.');
   }
   renderSubscriptions();
 }
-function copyVipLiteReferralCode(){
-  const code=ensureVipLiteReferralCode();
-  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(code).then(()=>toast('Referral code copied.')).catch(()=>alert('Your referral code is '+code));
-  else{const field=document.createElement('textarea');field.value=code;document.body.appendChild(field);field.select();try{document.execCommand('copy');toast('Referral code copied.')}catch(e){alert('Your referral code is '+code)}field.remove();}
+function getBusinessBoostReferralLink(){
+ const code=ensureVipLiteReferralCode();
+ return 'https://business-boost-ai-27.vercel.app/?ref='+encodeURIComponent(code);
+}
+function businessBoostReferralMessage(){
+ return 'If you need to understand your sales, promote your business and prevent loss, try Business Boost AI: '+getBusinessBoostReferralLink();
+}
+function copyBusinessBoostReferral(){
+ const message=businessBoostReferralMessage();
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(message).then(()=>toast('Referral message copied.')).catch(()=>alert(message));
+ else{const t=document.createElement('textarea');t.value=message;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('Referral message copied.')}catch(e){alert(message)}t.remove();}
+}
+function copyVipLiteReferralLink(){
+ const link=getBusinessBoostReferralLink();
+ if(navigator.clipboard?.writeText)navigator.clipboard.writeText(link).then(()=>toast('Referral link copied.')).catch(()=>alert(link));
+ else{const t=document.createElement('textarea');t.value=link;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('Referral link copied.')}catch(e){alert(link)}t.remove();}
+}
+function shareBusinessBoostReferral(){
+ const message=businessBoostReferralMessage();
+ window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener');
 }
 function startVipLitePayment(){toast('Payment checkout is not connected in this prototype. No payment has been taken and VIP Lite has not been activated.');}
 function setDemoPlan(tier){
@@ -1806,7 +1833,7 @@ async function bbV20SubmitPayment(){
   transfer_reference:document.getElementById('bbV20Reference').value.trim(),
   status:'pending'
  };
- if(!payload.customer_name||payload.customer_name.length<2||!payload.sender_name||payload.sender_name.length<2||!payload.transfer_reference||payload.transfer_reference.length<3){toast('Enter your name, sender account name and a transfer reference of at least 3 characters.');return;}
+ if(!payload.customer_name||payload.customer_name.length<2||!payload.sender_name||payload.sender_name.length<2||!payload.whatsapp_number||!payload.recipient_name||payload.recipient_name.length<2||!payload.transfer_reference||payload.transfer_reference.length<3){toast('Enter your name, WhatsApp number, recipient name, sender account name and transfer reference.');return;}
  try{
   if(!bbSupabaseConfigured())throw new Error('Supabase is not configured. Check the project URL and publishable key.');
   if(bbAuthSession?.refresh_token)await bbRefreshSessionIfNeeded();
@@ -1871,7 +1898,7 @@ function bbV20RenderRequests(){
  if(!rows.length){list.innerHTML='<div class="empty"><strong>No '+safe(filter==='all'?'payment':filter)+' requests</strong><p>New submissions will appear here after customers submit their payment details.</p></div>';return;}
  list.innerHTML='<table class="bb-v20-table"><thead><tr><th>Customer / submitted</th><th>Plan</th><th>Amount</th><th>Transfer details</th><th>24-hour deadline / status</th><th>Action</th></tr></thead><tbody>'+rows.map(x=>{
   const submitted=new Date(x.submitted_at),dueAt=new Date(submitted.getTime()+86400000),st=bbV20EffectiveStatus(x),refund=Number(x.amount_ngn||0)*.5;
-  return '<tr><td><strong>'+safe(x.customer_name)+'</strong><div class="tiny muted">'+safe(x.customer_email||'No email')+'</div><div class="tiny muted">'+submitted.toLocaleString('en-NG')+'</div><div class="tiny muted">ID: '+safe(x.id)+'</div></td><td>'+safe(x.plan)+'</td><td>₦'+Number(x.amount_ngn||0).toLocaleString('en-NG')+'</td><td><strong>'+safe(x.sender_name)+'</strong><div class="tiny muted">Ref: '+safe(x.transfer_reference)+'</div></td><td><div class="bb-v20-status '+safe(st)+'">'+safe(st.toUpperCase())+'</div><div class="tiny muted">Deadline: '+dueAt.toLocaleString('en-NG')+'</div>'+(st==='refund_due'?'<div class="tiny" style="color:#ffd36c">50% refund due: ₦'+refund.toLocaleString('en-NG')+'</div>':'')+(x.refund_sent_at?'<div class="tiny muted">Refund marked sent</div>':'')+'</td><td>'+(st==='pending'?'<div class="bb-v20-actions"><button class="btn primary" onclick="bbV20Review(\''+safe(x.id)+'\',\'approved\')">Approve</button><button class="btn" onclick="bbV20Review(\''+safe(x.id)+'\',\'rejected\')">Reject</button></div>':st==='refund_due'&&!x.refund_sent_at?'<button class="btn" onclick="bbV20MarkRefundSent(\''+safe(x.id)+'\')">Mark refund sent</button>':'<span class="tiny muted">Reviewed</span>')+'</td></tr>';
+  return '<tr><td><strong>'+safe(x.customer_name)+'</strong><div class="tiny muted">'+safe(x.customer_email||'No email')+'</div><div class="tiny muted">'+submitted.toLocaleString('en-NG')+'</div><div class="tiny muted">ID: '+safe(x.id)+'</div></td><td>'+safe(x.plan)+'</td><td>₦'+Number(x.amount_ngn||0).toLocaleString('en-NG')+'</td><td><strong>'+safe(x.sender_name)+'</strong><div class="tiny muted">Ref: '+safe(x.transfer_reference)+'</div><div class="tiny muted">WhatsApp: '+safe(x.whatsapp_number||'Not supplied')+'</div><div class="tiny muted">Recipient: '+safe(x.recipient_name||'Not supplied')+'</div></td><td><div class="bb-v20-status '+safe(st)+'">'+safe(st.toUpperCase())+'</div><div class="tiny muted">Deadline: '+dueAt.toLocaleString('en-NG')+'</div>'+(st==='refund_due'?'<div class="tiny" style="color:#ffd36c">50% refund due: ₦'+refund.toLocaleString('en-NG')+'</div>':'')+(x.refund_sent_at?'<div class="tiny muted">Refund marked sent</div>':'')+'</td><td>'+(st==='pending'?'<div class="bb-v20-actions"><button class="btn primary" onclick="bbV20Review(\''+safe(x.id)+'\',\'approved\')">Approve</button><button class="btn" onclick="bbV20Review(\''+safe(x.id)+'\',\'rejected\')">Reject</button></div>':st==='refund_due'&&!x.refund_sent_at?'<button class="btn" onclick="bbV20MarkRefundSent(\''+safe(x.id)+'\')">Mark refund sent</button>':'<span class="tiny muted">Reviewed</span>')+'</td></tr>';
  }).join('')+'</tbody></table>';
 }
 async function bbV20Review(id,status){
