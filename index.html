@@ -220,11 +220,15 @@ button{touch-action:manipulation}
         </div>
         <div class="bb-project-layout"><div class="card"><div class="card-title"><h3>Your projects</h3><span class="pill" id="bbWebsiteCount">0 projects</span></div><div id="bbWebsiteList" class="bb-project-list"><div class="muted">No website projects yet. Add your first website.</div></div></div>
         <div class="card" id="bbWebsiteDetail"><div class="bb-empty"><div class="bb-empty-icon">🌐</div><h3>No project selected</h3><p>Add a website project to start building its individual analytics dashboard.</p><button class="btn primary" onclick="bbShowWebsiteForm()">＋ Add website project</button></div></div></div>
-        <div class="card" style="margin-top:18px"><div class="card-title"><h3>Connect your website tracking</h3><span class="pill">Setup guide</span></div><p class="muted">Each project will have its own tracking ID. Install its tracking code on that website only. Live analytics require the secure tracking endpoint and database configuration to be deployed.</p><div class="bb-steps"><span>1. Create a project</span><span>2. Install its unique code</span><span>3. Verify ownership</span><span>4. View its analytics</span></div></div>
+        <div class="card" style="margin-top:18px"><div class="card-title"><h3>Connect your website tracking</h3><span class="pill">Setup guide</span></div><p class="muted">Each project will have its own tracking ID. Install its tracking code on that website only. Live analytics require the included Supabase database SQL to be run and the project tracking code to be installed on each website.</p><div class="bb-steps"><span>1. Create a project</span><span>2. Install its unique code</span><span>3. Verify ownership</span><span>4. View its analytics</span></div></div>
       </section>
       <!-- FINANCIAL COMMAND CENTRE -->
       <section class="page" id="page-finances">
         <div class="page-head"><div><div class="eyebrow">Business finances</div><h1>Financial Command Centre</h1><p>Track revenue and manually record operating and API expenses.</p></div></div>
+        <div class="card" style="margin:0 0 18px;background:linear-gradient(135deg,rgba(91,55,160,.22),rgba(18,23,42,.96));border:1px solid rgba(183,148,255,.25)">
+          <div class="card-title"><div><div class="eyebrow">INVITE · SHARE · EARN</div><h3>Your Business Boost AI referral link</h3><p>Share your personal link with people who may benefit from understanding sales, promoting their business and preventing losses.</p></div><span class="badge">7-DAY REWARD</span></div>
+          <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input class="field" id="homeReferralLink" readonly aria-label="Your personal referral link" style="flex:1;min-width:220px"><button class="btn primary" type="button" onclick="bbCopyHomeReferralLink()">Copy referral link</button><button class="btn" type="button" onclick="navigate('subscriptions')">Referral programme</button></div>
+        </div>
         <div class="grid stats-grid"><div class="card stat-card"><div class="stat-top"><span>Recorded revenue</span></div><div class="stat-value" id="bbFinRevenue">₦0</div></div><div class="card stat-card"><div class="stat-top"><span>Recorded expenses</span></div><div class="stat-value" id="bbFinExpenses">₦0</div></div><div class="card stat-card"><div class="stat-top"><span>Estimated net result</span></div><div class="stat-value" id="bbFinNet">₦0</div></div></div>
         <div class="card" style="margin-top:18px"><div class="card-title"><h3>Record an expense</h3></div><div class="form-grid"><div class="form-field"><label>Expense name</label><input class="field" id="bbExpenseName" placeholder="e.g. OpenAI API usage"></div><div class="form-field"><label>Amount (₦)</label><input class="field" id="bbExpenseAmount" type="number" min="0" step="0.01" placeholder="15000"></div><div class="form-field"><label>Category</label><select class="field" id="bbExpenseCategory"><option>API / Software</option><option>Hosting</option><option>Marketing</option><option>Staff</option><option>Operations</option><option>Other</option></select></div><div class="form-field"><label>Date</label><input class="field" id="bbExpenseDate" type="date"></div></div><div class="modal-actions"><button class="btn primary" onclick="bbAddExpense()">Save expense</button></div></div>
         <div class="card" style="margin-top:18px"><div class="card-title"><h3>Expense records</h3></div><div id="bbExpenseList" class="muted">No expenses recorded yet.</div></div>
@@ -233,7 +237,7 @@ button{touch-action:manipulation}
 
       <!-- HOME -->
       <section class="page active" id="page-home">
-        <div class="page-head"><div><div class="eyebrow">Your business at a glance</div><h1 id="greetingTitle">Good afternoon 👋</h1><p>Here's what's happening with your business today.</p></div><div class="head-actions"><button class="btn" type="button" onclick="focusHomeEntry('sale')" aria-label="Record a sale"><span aria-hidden="true">↗</span> Record sale</button><button class="btn primary" type="button" onclick="focusHomeEntry('product')" aria-label="Add a product"><span aria-hidden="true">＋</span> Add product</button></div></div>
+        <div class="page-head"><div><div class="eyebrow">Your business at a glance</div><h1 id="greetingTitle">Good afternoon 👋</h1><details id="greetingEdit" style="margin:6px 0 12px"><summary style="cursor:pointer">Change greeting name</summary><form id="greetingNameForm"><label for="greetingNameInput">Your name</label> <input id="greetingNameInput" required maxlength="60" placeholder="Enter your name"> <button type="submit" class="btn">Save name</button></form></details><p>Here's what's happening with your business today.</p></div><div class="head-actions"><button class="btn" type="button" onclick="focusHomeEntry('sale')" aria-label="Record a sale"><span aria-hidden="true">↗</span> Record sale</button><button class="btn primary" type="button" onclick="focusHomeEntry('product')" aria-label="Add a product"><span aria-hidden="true">＋</span> Add product</button></div></div>
         <div class="grid stats-grid">
           <div class="card stat-card" style="--glow:rgba(52,211,153,.13)"><div class="stat-top"><span>Total revenue</span><span class="stat-icon">↗</span></div><div class="stat-value" id="statRevenue">₦0</div><div class="stat-foot"><span class="positive">●</span> Recorded sales</div></div>
           <div class="card stat-card" style="--glow:rgba(85,167,255,.13)"><div class="stat-top"><span>Orders</span><span class="stat-icon">🛒</span></div><div class="stat-value" id="statOrders">0</div><div class="stat-foot">All order statuses</div></div>
@@ -378,6 +382,7 @@ button{touch-action:manipulation}
         <div class="card" id="bbV20PaymentCard" style="margin:16px 0">
           <div class="card-title"><div><div class="eyebrow">BANK TRANSFER DETAILS</div><h3>Pay for your subscription</h3><p>After selecting a plan, transfer the exact amount and submit the details below.</p></div></div>
           <div class="notice" style="margin:12px 0"><div><strong>Bank account number</strong></div><div class="row" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0"><strong id="bbV20AccountNumber" style="font-size:25px;letter-spacing:.04em">8135251112</strong><button class="btn small-btn" type="button" onclick="bbV20CopyAccount()" aria-label="Copy account number">▢ Copy</button></div><div><strong>Recipient name:</strong> Iretioluwa Taiwo</div><p class="tiny muted" style="margin:7px 0 0">Check the recipient name in your banking app before transferring. Copying the account number does not notify the business or confirm payment.</p></div>
+          <div class="notice" style="margin:12px 0"><strong>Open your bank app</strong><p class="tiny muted">Choose your bank. On supported Android phones, Business Boost AI will attempt to open the installed banking app. If the app cannot be opened, its official website will be used as a fallback. The bank app may not support automatic account-number filling, so check the recipient and amount yourself.</p><div class="form-field" style="margin-top:10px"><label for="bbV20BankSelect">Select your Nigerian bank</label><select class="field" id="bbV20BankSelect"><option value="">Choose a bank</option><option data-package="com.accessbank.accessmore" value="https://www.accessbankplc.com/">Access Bank</option><option data-package="com.ecobank.omnilite" value="https://www.ecobank.com/ng">Ecobank</option><option data-package="com.fidelitybank.fidelitymobile" value="https://www.fidelitybank.ng/">Fidelity Bank</option><option data-package="com.firstbank.firstmobile" value="https://www.firstbanknigeria.com/">FirstBank</option><option data-package="com.fcmb.mobilebanking" value="https://www.fcmb.com/">FCMB</option><option data-package="com.gtbank.gtworld" value="https://www.gtbank.com/">GTBank</option><option data-package="com.keystone.mobile" value="https://www.keystonebankng.com/">Keystone Bank</option><option data-package="com.moniepoint.personal" value="https://www.moniepoint.com/">Moniepoint</option><option data-package="com.opayweb.consumer" value="https://www.opayweb.com/">OPay</option><option data-package="com.polarisbank.mobile" value="https://www.polarisbanklimited.com/">Polaris Bank</option><option data-package="com.stanbicibtc.mobile" value="https://www.stanbicibtcbank.com/">Stanbic IBTC</option><option data-package="com.sc.mobile" value="https://www.sc.com/ng/">Standard Chartered</option><option data-package="com.unionbankng.retail" value="https://www.unionbankng.com/">Union Bank</option><option data-package="com.ubagroup.ubamobile" value="https://www.unitedbankforafrica.com/">UBA</option><option data-package="com.wemabank.alat" value="https://www.wemabank.com/">Wema Bank / ALAT</option><option data-package="com.zenithbank.eazymoney" value="https://www.zenithbank.com/">Zenith Bank</option><option data-package="com.kudabank.app" value="https://www.kuda.com/">Kuda</option><option data-package="com.transsnet.palmpay" value="https://www.palmpay.com/">PalmPay</option><option data-package="com.globusbank.mobile" value="https://www.globusbank.com/">Globus Bank</option><option data-package="com.titantrustbank.mobile" value="https://www.titantrustbank.com/">Titan Trust Bank</option></select><button class="btn" type="button" style="margin-top:8px" onclick="bbV20OpenBank()">Open selected bank app ↗</button></div><p class="tiny muted" style="margin:8px 0 0">App launching depends on the bank's current Android package and phone settings. If the bank changes its app, the fallback website opens instead. A bank-app visit does not confirm payment or activate a plan.</p></div>
           <form id="bbV20PaymentForm" onsubmit="event.preventDefault();bbV20SubmitPayment();">
             <div class="form-grid">
               <div class="form-field"><label for="bbV20CustomerName">Your name</label><input class="field" id="bbV20CustomerName" maxlength="120" required placeholder="Your full name"></div>
@@ -395,25 +400,29 @@ button{touch-action:manipulation}
         </div>
         <div class="plan-grid">
           <article class="plan-card" id="plan-free">
+            <button class="btn small-btn" type="button" style="margin-bottom:12px" onclick="bbRefreshPlanStatus()" aria-label="Refresh subscription status">↻ Refresh status</button>
             <div class="eyebrow">STARTER</div><h3>Free</h3><span class="plan-active-marker" id="planStatusFree" hidden>Free active</span><div class="plan-price">₦0 <span class="tiny muted">/ month</span></div>
             <ul><li>Business dashboard</li><li>Product and sales records</li><li>Customers and basic reports</li><li>Standard app access</li></ul>
-            <button class="btn" type="button" onclick="setDemoPlan('free')">Preview Free</button>
+            <button class="btn" type="button" onclick="bbRefreshPlanStatus()">Check free status</button>
           </article>
           <article class="plan-card" id="plan-vip-lite">
+            <button class="btn small-btn" type="button" style="margin-bottom:12px" onclick="bbRefreshPlanStatus()" aria-label="Refresh subscription status">↻ Refresh status</button>
             <div class="eyebrow">GET STARTED</div><h3>VIP Lite</h3><span class="plan-active-marker" id="planStatusVipLite" hidden>VIP Lite active · preview</span><div class="plan-price">₦1,000 <span class="tiny muted">/ month</span></div>
             <ul><li>Free plan benefits</li><li>10 Business Assistant AI requests per month</li><li>Connected business channels when configured</li><li>Ad-free member experience</li><li>Alternative unlock: one rewarded ad plus one referral invitation to a different new person each day for 7 days</li><li>Or pay ₦1,000 for one month of VIP Lite, once secure checkout is connected</li></ul>
-            <button class="btn" type="button" onclick="setDemoPlan('vip-lite')">Preview VIP Lite</button>
-            <button class="btn primary" type="button" style="margin-top:8px" onclick="bbV20StartPlan('vip-lite')">I have paid · ₦1,000</button>
+            <p class="tiny muted" style="margin:10px 0 0">Access requires an approved, unexpired subscription.</p>
+            <button class="btn primary" type="button" style="margin-top:8px" onclick="bbV20StartPlan('vip-lite')">🏦 Pay VIP Lite by bank transfer · ₦1,000</button>
           </article>
           <article class="plan-card featured" id="plan-vip">
+            <button class="btn small-btn" type="button" style="margin-bottom:12px" onclick="bbRefreshPlanStatus()" aria-label="Refresh subscription status">↻ Refresh status</button>
             <div class="eyebrow">POPULAR</div><h3>VIP</h3><span class="plan-active-marker" id="planStatusVip" hidden>VIP active · preview</span><div class="plan-price">₦5,000 <span class="tiny muted">/ month</span></div>
             <ul><li>VIP Lite benefits</li><li>Business AI Coach</li><li>VIP-only AI advertisement template tool</li><li>6 VIP marketing toolkits: Campaign Planner, Copy & Caption Generator, Creative Brief Generator, Social Content Calendar, Offer & Promotion Builder and Brand Voice Assistant</li><li>100 monthly AI requests</li><li>Improve your sales advice: business scan across dashboard, products, customers and orders</li><li>Weekly, monthly and yearly sales comparison reports</li><li>Deeper business insights</li><li>Ad-free member experience</li></ul>
-            <button class="btn" type="button" onclick="setDemoPlan('vip')">Preview VIP</button><button class="btn primary" type="button" style="margin-top:8px" onclick="bbV20StartPlan('vip')">I have paid · ₦5,000</button>
+            <p class="tiny muted" style="margin:10px 0 0">Access requires an approved, unexpired subscription.</p><button class="btn primary" type="button" style="margin-top:8px" onclick="bbV20StartPlan('vip')">🏦 Pay VIP by bank transfer · ₦5,000</button>
           </article>
           <article class="plan-card" id="plan-premium">
+            <button class="btn small-btn" type="button" style="margin-bottom:12px" onclick="bbRefreshPlanStatus()" aria-label="Refresh subscription status">↻ Refresh status</button>
             <div class="eyebrow">FULL TOOLKIT</div><h3>Premium</h3><span class="plan-active-marker" id="planStatusPremium" hidden>Premium active · preview</span><div class="plan-price">₦15,000 <span class="tiny muted">/ month</span></div>
             <ul><li>VIP and VIP Lite benefits</li><li>Business AI Coach</li><li>All 14 AI marketing toolkits</li><li>400 monthly AI requests</li><li>Advanced planning and insights</li><li>Premium reports with recorded costs, estimated net result, average order value and product-level analysis</li><li>Ad-free member experience</li></ul>
-            <button class="btn" type="button" onclick="setDemoPlan('premium')">Preview Premium</button><button class="btn primary" type="button" style="margin-top:8px" onclick="bbV20StartPlan('premium')">I have paid · ₦15,000</button>
+            <p class="tiny muted" style="margin:10px 0 0">Access requires an approved, unexpired subscription.</p><button class="btn primary" type="button" style="margin-top:8px" onclick="bbV20StartPlan('premium')">🏦 Pay Premium by bank transfer · ₦15,000</button>
           </article>
         </div>
         <div class="card" style="margin-top:18px">
@@ -564,7 +573,7 @@ button{touch-action:manipulation}
 
       <!-- SETTINGS -->
       <section class="page" id="page-settings">
-        <div class="page-head"><div><div class="eyebrow">Make Business Boost AI yours</div><h1>Settings</h1><p>Manage your local business profile and prototype preferences.</p></div></div>
+        <div class="page-head"><div><div class="eyebrow">Make Business Boost AI yours</div><h1>Settings</h1><p>Change your name or shop name in Business profile, then save. Log out below to switch accounts.</p><button class="btn danger" id="bbSettingsLogout" type="button" onclick="bbSignOut()" hidden>Log out</button><button class="btn" type="button" onclick="navigate('account')">Open account sign-in</button></div></div>
         <div class="grid dashboard-grid"><div class="card"><div class="card-title"><div><h3>Business profile</h3><p>These details personalise your workspace.</p></div><span class="pill">LOCAL PROFILE</span></div><div class="form-grid"><div class="form-field full"><label for="settingBusiness">Business name</label><input class="field" id="settingBusiness"></div><div class="form-field"><label for="settingOwner">Your name</label><input class="field" id="settingOwner"></div><div class="form-field"><label for="settingCategory">Business category</label><select class="field" id="settingCategory"><option>Retail</option><option>Fashion</option><option>Food & drinks</option><option>Beauty</option><option>Digital services</option><option>Other</option></select></div><div class="form-field"><label for="settingPartner2">Partner 2 name</label><input class="field" id="settingPartner2" placeholder="Partner 2"></div><div class="form-field"><label for="settingPartner3">Partner 3 name</label><input class="field" id="settingPartner3" placeholder="Partner 3"></div><div class="form-field full"><label for="settingCurrency">Currency</label><select class="field" id="settingCurrency"><option value="NGN">Nigerian naira (₦)</option><option value="USD">US dollar ($)</option><option value="GBP">British pound (£)</option></select></div></div><div class="modal-actions" style="justify-content:flex-start"><button class="btn primary" onclick="saveSettings()">Save profile</button></div></div>
         <div class="card"><div class="card-title"><div><h3>Preferences & data</h3><p>Prototype settings and device storage.</p></div></div><div class="settings-row"><div><strong>Compact dashboard</strong><p>Use a denser dashboard layout.</p></div><button id="compactToggle" class="toggle" onclick="toggleCompact()" aria-label="Toggle compact dashboard"></button></div><div class="settings-row"><div><strong>Currency display</strong><p>Use your selected currency symbol in the app.</p></div><span class="pill" id="currencyLabel">NGN · ₦</span></div><div class="settings-row"><div><strong>Data storage</strong><p id="bbStorageDescription">Your guest records are stored in this browser on this device.</p></div><span class="badge" id="bbStorageBadge">LOCAL</span></div><div class="divider"></div><button class="btn" style="width:100%;margin-bottom:9px" onclick="downloadBackup()">⇩ Download data backup</button><button class="btn danger" style="width:100%" onclick="resetDemo()">Reset demo data</button></div></div>
         <div class="footer-note">Business Boost AI prototype · Version 1.0 · No payment gateway or live social-media connection is enabled.</div>
@@ -724,7 +733,7 @@ function totals(){const countedOrders=data.orders.filter(o=>o.status!=='Cancelle
 function toast(message){const wrap=document.getElementById('toastWrap');const el=document.createElement('div');el.className='toast';el.textContent=message;wrap.appendChild(el);setTimeout(()=>el.remove(),3200)}
 function showToast(message){toast(message)}
 function toggleSidebarDrawer(){const s=document.getElementById('appSidebar');const b=document.querySelector('.mobile-menu');if(!s)return;const open=s.classList.toggle('drawer-open');if(b)b.setAttribute('aria-expanded',String(open));}
-function navigate(page){const el=document.getElementById('page-'+page);if(!el)return;currentPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));el.classList.add('active');document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const s=document.getElementById('appSidebar');if(s)s.classList.remove('drawer-open');window.scrollTo({top:0,behavior:'smooth'});renderAll()}
+function navigate(page){if(page==='websites'&&!bbRequireConnectedWebsiteAccess())return;const el=document.getElementById('page-'+page);if(!el)return;currentPage=page;document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));el.classList.add('active');document.querySelectorAll('.nav-btn[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const s=document.getElementById('appSidebar');if(s)s.classList.remove('drawer-open');window.scrollTo({top:0,behavior:'smooth'});renderAll()}
 function logActivity(title,detail,amount,type='info'){data.activity.unshift({id:Date.now()+Math.random(),title,detail,amount,type,date:new Date().toISOString()});data.activity=data.activity.slice(0,30)}
 function downloadPrivacyPolicy(){const t=document.getElementById('page-privacy').innerText;const b=new Blob([t],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Business-Boost-AI-Privacy-Policy.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 function downloadTermsOfService(){const t=document.getElementById('page-terms')?.innerText||'';const b=new Blob([t],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Business-Boost-AI-Terms-of-Service.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
@@ -733,7 +742,7 @@ function init(){currency=profile.currency||'NGN';partners=[{name:profile.owner||
 function updateGreeting(){const h=new Date().getHours();const greeting=h<12?'Good morning':h<17?'Good afternoon':'Good evening';document.getElementById('greetingTitle').textContent=greeting+', '+(profile.owner||'there').split(' ')[0]+' 👋'}
 function finishWelcome(){const b=document.getElementById('welcomeBusiness').value.trim();const o=document.getElementById('welcomeOwner').value.trim();const c=document.getElementById('welcomeCategory').value;if(!b||!o){toast('Please enter your business name and your name, or choose Explore demo.');return}profile.business=b;profile.owner=o;profile.category=c;profile.welcomeDone=true;saveProfile();document.getElementById('welcomeScreen').classList.add('hidden');document.getElementById('settingBusiness').value=b;document.getElementById('settingOwner').value=o;document.getElementById('settingCategory').value=c;document.getElementById('promoBusiness').value=b;document.getElementById('topAvatar').textContent=o.charAt(0).toUpperCase();updateGreeting();toast('Your workspace is ready. Welcome to Business Boost AI!')}
 function skipWelcome(){profile.welcomeDone=true;saveProfile();document.getElementById('welcomeScreen').classList.add('hidden');toast('Demo workspace opened. You can personalise it in Settings.')}
-function renderAll(){renderHome();renderProducts();renderOrders();renderCustomers();renderGrowth();renderSubscriptions();renderCoachAccess();renderAdGallery();if(typeof bbRenderWebsiteProjects==='function')bbRenderWebsiteProjects();if(typeof bbRenderFinances==='function')bbRenderFinances();}
+function renderAll(){renderHome();const homeRef=document.getElementById('homeReferralLink');if(homeRef)homeRef.value=getBusinessBoostReferralLink();renderProducts();renderOrders();renderCustomers();renderGrowth();renderSubscriptions();renderCoachAccess();renderAdGallery();if(typeof bbRenderWebsiteProjects==='function')bbRenderWebsiteProjects();if(typeof bbRenderFinances==='function')bbRenderFinances();}
 function renderSalesChart(){const now=new Date();const days=[];const values=[];for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const key=d.toISOString().slice(0,10);days.push(d.toLocaleDateString('en-NG',{weekday:'short'}));values.push(data.orders.filter(o=>o.date===key&&o.status!=='Cancelled'&&o.payment!=='Unpaid').reduce((sum,o)=>sum+num(o.amount),0))}const max=Math.max(1,...values);const coords=values.map((v,i)=>({x:10+i*100,y:150-(v/max)*118}));const path=coords.map((p,i)=>(i?'L':'M')+p.x+' '+p.y).join(' ');const area=path+' L610 180 L10 180 Z';document.getElementById('chartPath').setAttribute('d',path);document.getElementById('chartArea').setAttribute('d',area);const svg=document.querySelector('.chart-wrap svg');const old=svg.querySelector('#chartDots');if(old)old.remove();const ns='http://www.w3.org/2000/svg';const g=document.createElementNS(ns,'g');g.setAttribute('id','chartDots');coords.forEach(p=>{const c=document.createElementNS(ns,'circle');c.setAttribute('cx',p.x);c.setAttribute('cy',p.y);c.setAttribute('r','4.5');c.setAttribute('fill','#c6adff');c.setAttribute('stroke','#17172c');c.setAttribute('stroke-width','3');g.appendChild(c)});svg.appendChild(g);document.querySelector('.chart-labels').innerHTML=days.map(d=>'<span>'+d+'</span>').join('')}
 
 function focusHomeEntry(kind){
@@ -897,8 +906,9 @@ const VIP_LITE_REWARD_KEY = 'bb_vip_lite_ad_referral_v2';
 const AD_GALLERY_KEY = 'bb_ad_template_gallery_v1';
 
 function getCurrentPlan(){
-  const tier = String(profile.subscriptionTier || profile.demoPlan || 'free').trim().toLowerCase().replace(/\s+/g,'-');
-  return ['free','vip-lite','vip','premium'].includes(tier) ? tier : 'free';
+  const tier=String(profile.subscriptionTier||'free').trim().toLowerCase().replace(/\s+/g,'-');
+  const expiry=Date.parse(profile.subscriptionExpiresAt||'');
+  return profile.subscriptionStatus==='active' && Number.isFinite(expiry) && expiry>Date.now() && ['vip-lite','vip','premium'].includes(tier) ? tier : 'free';
 }
 function hasVipAiAccess(){ return ['vip','premium'].includes(getCurrentPlan()); }
 function getVipLiteRewardRecord(){
@@ -935,7 +945,7 @@ function completedVipLiteCount(record){
 function renderSubscriptions(){
   const tier=getCurrentPlan();
   const badge=document.getElementById('currentPlanBadge');
-  if(badge) badge.textContent='CURRENT PREVIEW: '+tier.toUpperCase();
+  if(badge) badge.textContent='CURRENT PLAN: '+tier.toUpperCase();
   ['free','vip-lite','vip','premium'].forEach(t=>{
     const card=document.getElementById('plan-'+t);
     if(card) card.classList.toggle('current',tier===t);
@@ -1019,6 +1029,7 @@ function completeVipLiteDailyStep(record,day){
   }
   renderSubscriptions();
 }
+function bbCopyHomeReferralLink(){const el=document.getElementById('homeReferralLink');const value=el?.value||getBusinessBoostReferralLink();if(navigator.clipboard?.writeText){navigator.clipboard.writeText(value).then(()=>toast('Referral link copied.')).catch(()=>{if(el){el.select();document.execCommand('copy');toast('Referral link copied.');}});}else if(el){el.select();document.execCommand('copy');toast('Referral link copied.');}}
 function getBusinessBoostReferralLink(){
  const code=ensureVipLiteReferralCode();
  return 'https://business-boost-ai-27.vercel.app/?ref='+encodeURIComponent(code);
@@ -1580,6 +1591,8 @@ async function bbCompleteLogin(session,provider){
   if(rows&&rows[0]){bbCloudSyncReady=true;data=Object.assign({},DEFAULT_DATA,rows[0].data||{});profile=Object.assign({business:'My Business',owner:'Your name',category:'Retail',currency:'NGN',welcomeDone:true,demoPlan:'free'},rows[0].profile||{});localStorage.setItem(STORAGE_KEY,JSON.stringify(data));localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));}
   else{await bbCloudSync();}
  }catch(e){bbSetAuthStatus('Signed in, but cloud workspace sync needs setup: '+e.message);toast('Signed in; cloud sync needs attention.');}
+ await bbV20ApplyApprovedSubscription();
+ await bbLoadWebsiteProjectsFromCloud();
  init();renderAll();bbRenderAuthState();
  const email=session.user.email||'your account';bbSetAuthStatus('Signed in with email as '+email+'. Cloud sync is '+(bbSupabaseConfigured()?'configured; check the status after edits.':'not configured')+'.');
 }
@@ -1599,7 +1612,7 @@ async function bbRefreshSessionIfNeeded(){
  bbStoreSession({access_token:result.access_token,refresh_token:result.refresh_token||bbAuthSession.refresh_token,expires_at:Date.now()+Number(result.expires_in||3600)*1000,user:result.user||bbAuthSession.user});
 }
 function bbRenderAuthState(){
- const logged=!!bbAuthSession?.user;const button=document.getElementById('bbSignOutButton');if(button)button.hidden=!logged;
+ const logged=!!bbAuthSession?.user;const button=document.getElementById('bbSignOutButton');if(button)button.hidden=!logged;const settingsLogout=document.getElementById('bbSettingsLogout');if(settingsLogout)settingsLogout.hidden=!logged;
  const status=document.getElementById('bbAuthStatus');if(status&&logged)status.textContent='Signed in as '+(bbAuthSession.user.email||'your account')+'.';
  const google=document.querySelector('button[onclick="bbSignInWithGoogle()"]');if(google)google.disabled=logged;
  const storageText=document.getElementById('bbStorageDescription'),storageBadge=document.getElementById('bbStorageBadge');
@@ -1615,7 +1628,7 @@ async function bbSignOut(){
  // Clear the signed-in workspace from this browser so the next person does not see it.
  localStorage.removeItem(STORAGE_KEY);localStorage.removeItem(PROFILE_KEY);
  data=structuredCloneSafe(DEFAULT_DATA);profile={business:'My Business',owner:'Your name',category:'Retail',currency:'NGN',welcomeDone:false,demoPlan:'free'};
- init();renderAll();bbRenderAuthState();bbSetAuthStatus('You have logged out. The local workspace was cleared from this browser. Your cloud workspace remains in your account.');toast('You have logged out.');
+ init();renderAll();bbRenderAuthState();bbSetAuthStatus('You have logged out. The local workspace was cleared from this browser. Your cloud workspace remains in your account.');toast('You have logged out.');navigate('account');
 }
 async function bbInitAuth(){
  if(!bbSupabaseConfigured()){bbAuthSession=null;bbCloudSyncReady=false;bbRenderAuthState();return;}
@@ -1639,7 +1652,7 @@ function renderAll(){renderHome();renderProducts();renderOrders();renderCustomer
 // Keep member plan cards, detailed reports and account controls fresh when the plan changes.
 function setDemoPlan(tier){
  const allowed=['free','vip-lite','vip','premium'];if(!allowed.includes(tier))return;
- profile.demoPlan=tier;saveProfile();renderSubscriptions();renderCoachAccess();
+ profile.demoPlan='free';saveProfile();renderSubscriptions();renderCoachAccess();
  const notice=document.getElementById('adAiAccessMessage');
  if(notice)notice.textContent=hasVipAiAccess()?'VIP/Premium preview access is enabled in this browser. The real AI model still needs a secure server-side AI connection.':'🔒 This AI advertisement template tool is available only to VIP and Premium members. View subscriptions to see the plans.';
  toast('Preview changed to '+tier.toUpperCase()+'. This is not a purchase or a real subscription.');
@@ -1717,16 +1730,19 @@ function askBusinessCoach(){
 }
 function renderPlanActiveMarkers(){
  const tier=getCurrentPlan(),map={free:'planStatusFree','vip-lite':'planStatusVipLite',vip:'planStatusVip',premium:'planStatusPremium'};
- const realActive=profile&&profile.subscriptionStatus==='active'&&profile.subscriptionTier===tier;
+ const realActive=tier!=='free' && profile&&profile.subscriptionStatus==='active'&&profile.subscriptionTier===tier;
  const labels={free:'Free','vip-lite':'VIP Lite',vip:'VIP',premium:'Premium'};
- Object.keys(map).forEach(t=>{const el=document.getElementById(map[t]);if(!el)return;el.hidden=t!==tier;el.textContent=t===tier?(realActive?labels[t]+' active':labels[t]+' active · preview only'):'';});
- const badge=document.getElementById('currentPlanBadge');if(badge)badge.textContent=realActive?'ACTIVE SUBSCRIPTION: '+tier.toUpperCase():'CURRENT PREVIEW: '+tier.toUpperCase();
+ Object.keys(map).forEach(t=>{const el=document.getElementById(map[t]);if(!el)return;el.hidden=t!==tier;el.textContent=t===tier?(realActive?labels[t]+' active':labels[t]+' active'):'';});
+ const badge=document.getElementById('currentPlanBadge');if(badge)badge.textContent=realActive?'ACTIVE SUBSCRIPTION: '+tier.toUpperCase():'CURRENT PLAN: '+tier.toUpperCase();
 }
-function setDemoPlan(tier){
- const allowed=['free','vip-lite','vip','premium'];if(!allowed.includes(tier))return;
- profile.demoPlan=tier;saveProfile();renderSubscriptions();renderCoachAccess();renderPlanActiveMarkers();renderToolkitCards();renderDetailedReport(bbReportPeriod);bbRenderAiUsagePanel();
- toast('Preview changed to '+tier.toUpperCase()+'. This is not a payment or a real subscription.');
+async function bbRefreshPlanStatus(){
+ if(!bbAuthSession?.user?.id){toast('Sign in to check your subscription.');return;}
+ const ok=await bbV20ApplyApprovedSubscription();
+ if(!ok){toast('No approved subscription found, or the server could not be reached.');}
+ renderSubscriptions();renderCoachAccess();renderPlanActiveMarkers();renderToolkitCards();renderDetailedReport(bbReportPeriod);bbRenderAiUsagePanel();
+ if(ok)toast(getCurrentPlan()==='free'?'Subscription expired. A new approval is required.':'Subscription status refreshed.');
 }
+function setDemoPlan(tier){bbRefreshPlanStatus();}
 function renderDetailedReport(period='week'){
  bbReportPeriod=period;
  const unlocked=hasVipAiAccess(),lock=document.getElementById('reportsLocked'),body=document.getElementById('reportsUnlocked');
@@ -1754,7 +1770,7 @@ function renderDetailedReport(period='week'){
 
 
 
-// Multi-website project workspace (local prototype storage; live collection requires backend setup).
+// Multi-website project workspace — Supabase-backed projects and privacy-minimised page-view analytics.
 const BB_WEBSITE_STORE='bb_website_projects_v1';
 const BB_EXPENSE_STORE='bb_manual_expenses_v1';
 let bbWebsiteProjects=bbLoadLocal(BB_WEBSITE_STORE,[]);
@@ -1762,35 +1778,108 @@ let bbSelectedWebsite=bbWebsiteProjects.length?bbWebsiteProjects[0].id:null;
 let bbManualExpenses=bbLoadLocal(BB_EXPENSE_STORE,[]);
 function bbLoadLocal(key,fallback){try{const v=JSON.parse(localStorage.getItem(key)||'null');return Array.isArray(v)?v:fallback}catch(e){return fallback}}
 function bbSaveLocal(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch(e){toast('Could not save on this device. Check available storage.')}}
-function bbProjectId(){return 'bbwp_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8)}
-function bbShowWebsiteForm(){const f=document.getElementById('bbWebsiteForm');if(f)f.style.display='block';document.getElementById('bbWebsiteName')?.focus()}
+function bbProjectId(){return (crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}))}
+function bbWebsiteHost(value){try{return new URL(value).hostname.toLowerCase().replace(/^www\./,'')}catch(e){return ''}}
+function bbHasConnectedWebsiteAccess(){return true;}
+function bbRequireConnectedWebsiteAccess(){return true;}
+function bbWebsiteApiHeaders(){return bbAuthSession?.access_token?bbCloudHeaders():{'Content-Type':'application/json','apikey':BB_SUPABASE_ANON_KEY,'Authorization':'Bearer '+BB_SUPABASE_ANON_KEY};}
+function bbWebsiteRest(path,options={}){return fetch(BB_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/'+path,{...options,headers:{...bbWebsiteApiHeaders(),...(options.headers||{})}})}
+async function bbLoadWebsiteProjectsFromCloud(){
+ if(!bbAuthSession?.user?.id||!bbAuthSession?.access_token)return false;
+ try{
+  const r=await bbWebsiteRest('bb_website_projects?select=id,name,website_url,project_type,created_at&order=created_at.desc');
+  if(!r.ok)throw new Error((await r.text()).slice(0,220));
+  const rows=await r.json();
+  if(rows.length){
+   bbWebsiteProjects=rows.map(x=>({id:x.id,name:x.name,url:x.website_url,type:x.project_type||'Other',createdAt:x.created_at}));
+   bbSelectedWebsite=bbWebsiteProjects.some(x=>x.id===bbSelectedWebsite)?bbSelectedWebsite:bbWebsiteProjects[0].id;
+   bbSaveLocal(BB_WEBSITE_STORE,bbWebsiteProjects);bbRenderWebsiteProjects();return true;
+  }
+  // Migrate old device-only projects once, assigning real cloud UUIDs.
+  const legacy=bbWebsiteProjects.slice();bbWebsiteProjects=[];
+  for(const old of legacy){
+   const host=bbWebsiteHost(old.url);if(!host)continue;
+   const payload={user_id:bbAuthSession.user.id,name:old.name,website_url:old.url,site_host:host,project_type:old.type||'Other'};
+   const created=await bbWebsiteRest('bb_website_projects',{method:'POST',headers:{'Prefer':'return=representation'},body:JSON.stringify(payload)});
+   if(created.ok){const a=await created.json();if(a[0])bbWebsiteProjects.push({id:a[0].id,name:a[0].name,url:a[0].website_url,type:a[0].project_type,createdAt:a[0].created_at});}
+  }
+  bbSelectedWebsite=bbWebsiteProjects[0]?.id||null;bbSaveLocal(BB_WEBSITE_STORE,bbWebsiteProjects);bbRenderWebsiteProjects();return true;
+ }catch(e){toast('Website projects could not load from Supabase: '+e.message);return false;}
+}
+function bbShowWebsiteForm(){if(!bbAuthSession?.user?.id){toast('Please sign in to save website projects to your account.');return;}const f=document.getElementById('bbWebsiteForm');if(f)f.style.display='block';document.getElementById('bbWebsiteName')?.focus()}
 function bbHideWebsiteForm(){const f=document.getElementById('bbWebsiteForm');if(f)f.style.display='none'}
-function bbAddWebsiteProject(){
+async function bbAddWebsiteProject(){
+ if(!bbAuthSession?.user?.id||!bbAuthSession?.access_token){toast('Please sign in before creating a cloud website project.');return}
  const name=(document.getElementById('bbWebsiteName')?.value||'').trim(),raw=(document.getElementById('bbWebsiteUrl')?.value||'').trim(),type=document.getElementById('bbWebsiteType')?.value||'Other';
  if(!name||!raw){toast('Enter a project name and website URL.');return}
- let url;try{url=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw);if(!['http:','https:'].includes(url.protocol))throw 0}catch(e){toast('Enter a valid website address.');return}
- if(bbWebsiteProjects.some(p=>p.url.toLowerCase()===url.href.toLowerCase())){toast('That website is already in your project list.');return}
- const p={id:bbProjectId(),name,url:url.href,type,createdAt:new Date().toISOString()};
- bbWebsiteProjects.unshift(p);bbSelectedWebsite=p.id;bbSaveLocal(BB_WEBSITE_STORE,bbWebsiteProjects);bbHideWebsiteForm();
- ['bbWebsiteName','bbWebsiteUrl'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
- bbRenderWebsiteProjects();toast('Website project created. Live analytics require backend setup.');
+ let url;try{url=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw);if(!['http:','https:'].includes(url.protocol)||!url.hostname)throw 0;url.hash=''}catch(e){toast('Enter a valid website address.');return}
+ const host=bbWebsiteHost(url.href);
+ if(bbWebsiteProjects.some(p=>bbWebsiteHost(p.url)===host)){toast('That website is already in your project list.');return}
+ const payload={user_id:bbAuthSession.user.id,name,website_url:url.href,site_host:host,project_type:type};
+ try{
+  const r=await bbWebsiteRest('bb_website_projects',{method:'POST',headers:{'Prefer':'return=representation'},body:JSON.stringify(payload)});
+  if(!r.ok)throw new Error((await r.text()).slice(0,240));
+  const rows=await r.json(),row=rows[0];if(!row)throw new Error('Supabase did not return the created project.');
+  const project={id:row.id,name:row.name,url:row.website_url,type:row.project_type||type,createdAt:row.created_at};
+  bbWebsiteProjects.unshift(project);bbSelectedWebsite=project.id;bbSaveLocal(BB_WEBSITE_STORE,bbWebsiteProjects);bbHideWebsiteForm();
+  ['bbWebsiteName','bbWebsiteUrl'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});
+  bbRenderWebsiteProjects();toast('Website project saved to your account. Install its tracking code to collect visits.');
+ }catch(e){toast('Project was not saved: '+e.message);}
 }
 function bbSelectWebsite(id){bbSelectedWebsite=id;bbRenderWebsiteProjects()}
-function bbDeleteWebsite(id){if(!confirm('Delete this website project from this device?'))return;bbWebsiteProjects=bbWebsiteProjects.filter(p=>p.id!==id);if(bbSelectedWebsite===id)bbSelectedWebsite=bbWebsiteProjects[0]?.id||null;bbSaveLocal(BB_WEBSITE_STORE,bbWebsiteProjects);bbRenderWebsiteProjects()}
+async function bbDeleteWebsite(id){
+ const project=bbWebsiteProjects.find(p=>p.id===id);if(!project)return;
+ if(!confirm('Delete this website project and its analytics? This cannot be undone.'))return;
+ try{const r=await bbWebsiteRest('bb_website_projects?id=eq.'+encodeURIComponent(id),{method:'DELETE',headers:{'Prefer':'return=minimal'}});if(!r.ok)throw new Error((await r.text()).slice(0,200));bbWebsiteProjects=bbWebsiteProjects.filter(p=>p.id!==id);if(bbSelectedWebsite===id)bbSelectedWebsite=bbWebsiteProjects[0]?.id||null;bbSaveLocal(BB_WEBSITE_STORE,bbWebsiteProjects);bbRenderWebsiteProjects();toast('Website project deleted.');}catch(e){toast('Could not delete project: '+e.message);}
+}
+function bbBuildWebsiteSnippet(p){
+ const projectId=p.id;
+ return `<!-- Business Boost AI visitor analytics for ${p.name.replace(/--/g,'-')} -->\n<script>\n(function(){\n  var PROJECT_ID=${JSON.stringify(projectId)};\n  var SUPABASE_URL=${JSON.stringify(BB_SUPABASE_URL)};\n  var PUBLIC_KEY=${JSON.stringify(BB_SUPABASE_ANON_KEY)};\n  var STORAGE_KEY='bb_visitor_'+PROJECT_ID;\n  var visitorId='';\n  try { visitorId=localStorage.getItem(STORAGE_KEY)||''; if(!visitorId){visitorId=(crypto.randomUUID?crypto.randomUUID():'v_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2));localStorage.setItem(STORAGE_KEY,visitorId);} } catch(e) { visitorId='session_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2); }\n  var ref='';try{ref=document.referrer?new URL(document.referrer).hostname:'';}catch(e){}\n  var event={project_id:PROJECT_ID,event_type:'page_view',visitor_id:visitorId,page_path:location.pathname.slice(0,500)||'/',referrer_host:ref.slice(0,253)||null};\n  fetch(SUPABASE_URL+'/rest/v1/bb_website_events',{method:'POST',mode:'cors',keepalive:true,headers:{'Content-Type':'application/json','apikey':PUBLIC_KEY,'Authorization':'Bearer '+PUBLIC_KEY,'Prefer':'return=minimal'},body:JSON.stringify(event)}).catch(function(){});\n})();\n\x3c/script>`;
+}
+function bbCopyWebsiteTracking(id){
+ const p=bbWebsiteProjects.find(x=>x.id===id);if(!p)return;
+ const code=bbBuildWebsiteSnippet(p);
+ if(navigator.clipboard?.writeText){navigator.clipboard.writeText(code).then(()=>toast('Tracking code copied. Paste it just before </body> on your website.')).catch(()=>toast('Copy unavailable. Select the displayed code manually.'));}
+ else toast('Select the tracking code and copy it manually.');
+}
+async function bbRefreshWebsiteMetrics(projectId){
+ const p=bbWebsiteProjects.find(x=>x.id===projectId);if(!p)return;
+ const status=document.getElementById('bbProjectStatus-'+projectId),visits=document.getElementById('bbProjectVisits-'+projectId),active=document.getElementById('bbProjectActive-'+projectId),returning=document.getElementById('bbProjectReturning-'+projectId),activity=document.getElementById('bbProjectActivity-'+projectId);
+ if(!bbAuthSession?.access_token){if(status)status.textContent='Sign in to load cloud analytics';return;}
+ const since=new Date(Date.now()-30*86400000).toISOString();
+ try{
+  const q='bb_website_events?select=visitor_id,page_path,referrer_host,created_at&project_id=eq.'+encodeURIComponent(projectId)+'&created_at=gte.'+encodeURIComponent(since)+'&order=created_at.desc&limit=5000';
+  const r=await bbWebsiteRest(q);if(!r.ok)throw new Error((await r.text()).slice(0,200));
+  const events=await r.json(),counts={};events.forEach(e=>{counts[e.visitor_id]=(counts[e.visitor_id]||0)+1;});
+  const unique=Object.keys(counts).length,repeat=Object.values(counts).filter(n=>n>1).length;
+  if(visits)visits.textContent=String(events.length);if(active)active.textContent=String(unique);if(returning)returning.textContent=String(repeat);
+  if(status)status.textContent=events.length?'● Tracking active · last 30 days':'● Waiting for first visit';
+  if(activity){
+   if(!events.length)activity.innerHTML='<p class="muted">No page views received yet. Install the tracking code on your website, then open a page on that website to test it.</p>';
+   else{
+    const pages={};events.forEach(e=>{pages[e.page_path]=(pages[e.page_path]||0)+1;});
+    const top=Object.entries(pages).sort((a,b)=>b[1]-a[1]).slice(0,5);
+    activity.innerHTML='<div class="tiny muted" style="margin-bottom:8px">Recent page views · last 30 days</div>'+top.map(([path,n])=>'<div class="bb-expense-row"><span>'+safe(path)+'</span><strong>'+n+'</strong></div>').join('');
+   }
+  }
+ }catch(e){if(status)status.textContent='● Analytics setup needs attention';if(activity)activity.innerHTML='<p class="muted">Could not load analytics: '+safe(e.message)+'</p>';}
+}
 function bbRenderWebsiteProjects(){
  const list=document.getElementById('bbWebsiteList'),detail=document.getElementById('bbWebsiteDetail'),count=document.getElementById('bbWebsiteCount');if(!list||!detail)return;
  if(count)count.textContent=bbWebsiteProjects.length+' project'+(bbWebsiteProjects.length===1?'':'s');
- list.innerHTML=bbWebsiteProjects.length?bbWebsiteProjects.map(p=>`<button class="bb-project-item ${p.id===bbSelectedWebsite?'active':''}" onclick="bbSelectWebsite('${p.id}')"><strong>${safe(p.name)}</strong><small>${safe(p.url)}</small><br><span class="bb-status">● Tracking setup required</span></button>`).join(''):'<div class="muted">No website projects yet. Add your first website.</div>';
+ list.innerHTML=bbWebsiteProjects.length?bbWebsiteProjects.map(p=>`<button class="bb-project-item ${p.id===bbSelectedWebsite?'active':''}" onclick="bbSelectWebsite('${p.id}')"><strong>${safe(p.name)}</strong><small>${safe(p.url)}</small><br><span class="bb-status" id="bbProjectStatus-${p.id}">● Checking tracking</span></button>`).join(''):'<div class="muted">No website projects yet. Sign in and add your first website.</div>';
  const p=bbWebsiteProjects.find(x=>x.id===bbSelectedWebsite);
- if(!p){detail.innerHTML='<div class="bb-empty"><div class="bb-empty-icon">🌐</div><h3>No project selected</h3><p>Add a website project to start building its individual analytics dashboard.</p><button class="btn primary" onclick="bbShowWebsiteForm()">＋ Add website project</button></div>';return}
- const snippet=`<!-- Business Boost AI tracking: ${p.name} -->\n<!-- Project ID: ${p.id} -->\n<script async src="https://YOUR-TRACKING-DOMAIN.example/bb-tracker.js" data-project-id="${p.id}"><\/script>`;
+ if(!p){detail.innerHTML='<div class="bb-empty"><div class="bb-empty-icon">🌐</div><h3>No project selected</h3><p>Sign in, then add a website project to start collecting its analytics.</p><button class="btn primary" onclick="bbShowWebsiteForm()">＋ Add website project</button></div>';return}
+ const snippet=bbBuildWebsiteSnippet(p);
  detail.innerHTML=`<div class="card-title"><div><div class="eyebrow">${safe(p.type)}</div><h3>${safe(p.name)}</h3><a href="${safe(p.url)}" target="_blank" rel="noopener">${safe(p.url)} ↗</a></div><button class="btn small-btn danger" onclick="bbDeleteWebsite('${p.id}')">Delete project</button></div>
- <div class="bb-project-metrics"><div class="bb-project-metric"><span>Visitors</span><strong>—</strong></div><div class="bb-project-metric"><span>Active users</span><strong>—</strong></div><div class="bb-project-metric"><span>Returning users</span><strong>—</strong></div><div class="bb-project-metric"><span>Tracked revenue</span><strong>—</strong></div></div>
- <div class="bb-note">Analytics are not connected yet. Dashes are intentional: this prototype does not fabricate visitor or payment figures. A secure tracking API, database tables, and payment integrations must be deployed before live figures appear.</div>
- <div style="margin-top:18px"><h4>Unique project tracking ID</h4><div class="bb-code">${p.id}</div><h4 style="margin-top:15px">Installation code template</h4><div class="bb-code">${safe(snippet)}</div><button class="btn" style="margin-top:10px" onclick="GenUICopyBB('${p.id}')">Copy project ID</button></div>
- <div style="margin-top:18px"><h4>Project activity</h4><p class="muted">Once the tracking service is deployed, this area will show visits, returning visitors, popular pages, traffic sources and conversion events for <strong>${safe(p.name)}</strong> only.</p></div>`;
+ <div class="bb-project-metrics"><div class="bb-project-metric"><span>Page views · 30 days</span><strong id="bbProjectVisits-${p.id}">…</strong></div><div class="bb-project-metric"><span>Unique browsers · 30 days</span><strong id="bbProjectActive-${p.id}">…</strong></div><div class="bb-project-metric"><span>Browsers with 2+ views · 30 days</span><strong id="bbProjectReturning-${p.id}">…</strong></div><div class="bb-project-metric"><span>Tracked revenue</span><strong>Not connected</strong></div></div>
+ <div class="bb-note">These figures come from page-view events received from your installed tracking code. Revenue and purchases are not collected by this basic tracker. It does not collect names, email addresses, passwords or payment details.</div>
+ <div style="margin-top:18px"><h4>Unique project tracking ID</h4><div class="bb-code">${safe(p.id)}</div><h4 style="margin-top:15px">Install this tracking code</h4><p class="muted">Copy the code and paste it just before the closing &lt;/body&gt; tag on <strong>${safe(p.url)}</strong>. The website must use the exact matching domain.</p><div class="bb-code" style="max-height:210px;overflow:auto;white-space:pre-wrap">${safe(snippet)}</div><button class="btn primary" style="margin-top:10px" onclick="bbCopyWebsiteTracking('${p.id}')">Copy tracking code</button><button class="btn" style="margin:10px 0 0 8px" onclick="bbRefreshWebsiteMetrics('${p.id}')">Refresh analytics</button></div>
+ <div style="margin-top:18px"><h4>Project activity</h4><div id="bbProjectActivity-${p.id}"><p class="muted">Loading page-view activity…</p></div></div>
+ <p class="tiny muted" style="margin-top:14px">Privacy: this tracker stores a random browser identifier in local storage to estimate returning visitors. Add an appropriate analytics notice and obtain consent where required by applicable law.</p>`;
+ bbRefreshWebsiteMetrics(p.id);
 }
-function GenUICopyBB(value){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(value).then(()=>toast('Project ID copied.')).catch(()=>toast('Copy was unavailable.'))}else toast('Select and copy the project ID manually.')}
+function GenUICopyBB(value){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(value).then(()=>toast('Copied.')).catch(()=>toast('Copy was unavailable.'))}else toast('Select and copy manually.')}
 function bbAddExpense(){
  const name=(document.getElementById('bbExpenseName')?.value||'').trim(),amount=Number(document.getElementById('bbExpenseAmount')?.value),category=document.getElementById('bbExpenseCategory')?.value||'Other',date=document.getElementById('bbExpenseDate')?.value||new Date().toISOString().slice(0,10);
  if(!name||!Number.isFinite(amount)||amount<=0){toast('Enter an expense name and a valid amount.');return}
@@ -1808,7 +1897,20 @@ function bbRenderFinances(){
 let bbV20Requests = [];
 const bbV20Amounts={'vip-lite':1000,'vip':5000,'premium':15000};
 function bbV20UpdateAmount(){const plan=document.getElementById('bbV20Plan')?.value||'vip-lite';const el=document.getElementById('bbV20Amount');if(el)el.value=bbV20Amounts[plan]||1000;}
-function bbV20StartPlan(plan){if(!bbV20Amounts[plan])return;const select=document.getElementById('bbV20Plan');if(select)select.value=plan;bbV20UpdateAmount();navigate('subscriptions');setTimeout(()=>{const card=document.getElementById('bbV20PaymentCard');if(card){card.scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});card.setAttribute('tabindex','-1');card.focus({preventScroll:true});}},180);toast('Plan selected. The bank account details and payment form are ready.');}
+function bbV20StartPlan(plan){if(!bbV20Amounts[plan])return;const select=document.getElementById('bbV20Plan');if(select)select.value=plan;bbV20UpdateAmount();navigate('subscriptions');setTimeout(()=>{const card=document.getElementById('bbV20PaymentCard');if(card){card.scrollIntoView({behavior:window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});card.setAttribute('tabindex','-1');card.focus({preventScroll:true});}},180);toast('Plan selected. Copy the account number, then choose your bank app. Your plan activates only after payment verification and approval.');}
+function bbV20OpenBank(){
+ const select=document.getElementById('bbV20BankSelect'),option=select?.selectedOptions?.[0],fallback=select?.value,packageName=option?.dataset?.package;
+ if(!fallback){toast('Choose your bank first.');return;}
+ // Android Chrome may launch an installed app by package. Other devices use the official web fallback.
+ if(/Android/i.test(navigator.userAgent)&&packageName){
+  const intent='intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package='+packageName+';S.browser_fallback_url='+encodeURIComponent(fallback)+';end';
+  location.href=intent;
+  toast('Trying to open your bank app. If unavailable, the official website should open.');
+ }else{
+  window.open(fallback,'_blank','noopener,noreferrer');
+  toast('Opening the bank website. Direct app launching is not supported by this device/browser.');
+ }
+}
 async function bbV20CopyAccount(){try{await navigator.clipboard.writeText('8135251112');toast('Account number copied.');}catch(e){const t=document.createElement('textarea');t.value='8135251112';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('Account number copied.');}}
 function bbV20ApiHeaders(admin=false){
  const h={'Content-Type':'application/json','apikey':BB_SUPABASE_ANON_KEY};
@@ -1830,6 +1932,8 @@ async function bbV20SubmitPayment(){
   user_id:bbAuthSession?.user?.id||null,
   plan,amount_ngn:bbV20Amounts[plan],
   sender_name:document.getElementById('bbV20Sender').value.trim(),
+  whatsapp_number:document.getElementById('bbV20WhatsApp').value.trim(),
+  recipient_name:document.getElementById('bbV20RecipientName').value.trim(),
   transfer_reference:document.getElementById('bbV20Reference').value.trim(),
   status:'pending'
  };
@@ -1860,6 +1964,24 @@ async function bbV20SubmitPayment(){
   if(submitButton){submitButton.disabled=false;submitButton.textContent='Submit payment for approval';}
  }
 }
+async function bbV20ApplyApprovedSubscription(){
+ // Match an approved request to the signed-in customer account.
+ if(!bbAuthSession?.user?.id||!bbSupabaseConfigured())return false;
+ try{
+  await bbRefreshSessionIfNeeded();
+  const url=BB_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/bb_subscription_payment_requests?select=plan,reviewed_at,submitted_at&user_id=eq.'+encodeURIComponent(bbAuthSession.user.id)+'&status=eq.approved&order=reviewed_at.desc&limit=1';
+  const response=await fetch(url,{headers:bbV20ApiHeaders(false)});
+  if(!response.ok)return false;
+  const rows=await response.json(),approved=Array.isArray(rows)?rows[0]:null;
+  if(!approved||!bbV20Amounts[approved.plan]){profile.subscriptionStatus='inactive';profile.subscriptionTier='free';profile.subscriptionExpiresAt=null;saveProfile();return false;}
+  const approvedAt=approved.reviewed_at||new Date().toISOString();
+  const expiry=new Date(new Date(approvedAt).getTime()+30*24*60*60*1000).toISOString();
+  if(profile.subscriptionStatus==='active'&&profile.subscriptionTier===approved.plan&&profile.subscriptionExpiresAt===expiry)return true;
+  profile.subscriptionTier=approved.plan;profile.subscriptionStatus='active';profile.subscriptionExpiresAt=expiry;profile.demoPlan='free';
+  saveProfile();return true;
+ }catch(e){return false;}
+}
+
 async function bbV20IsAdmin(){
  if(!bbAuthSession?.access_token)return false;
  try{
@@ -1913,6 +2035,55 @@ async function bbV20MarkRefundSent(id){
 const bbV20OriginalNavigate=window.navigate;window.navigate=function(page){if(typeof bbV20OriginalNavigate==='function')bbV20OriginalNavigate(page);if(page==='v20')bbV20LoadRequests();};
 
 init();bbRenderWebsiteProjects();bbRenderFinances();bbRenderSaved();updateAdTemplatePreview();renderSubscriptions();renderCoachAccess();renderAdGallery();bbInitAuth();
+</script>
+
+<!-- Business Boost AI visitor analytics for Business Boost AI -->
+<script>
+(function(){
+  var PROJECT_ID="bbwp_mxupymva_r2wpok";
+  var SUPABASE_URL="https://rnimlolnhhiefffgvpbg.supabase.co";
+  var PUBLIC_KEY="sb_publishable_VfzDV3OjqHXPtA_HWZooOw_LWMPcIWn";
+  var STORAGE_KEY='bb_visitor_'+PROJECT_ID;
+  var visitorId='';
+  try {
+    visitorId=localStorage.getItem(STORAGE_KEY)||'';
+    if(!visitorId){
+      visitorId=(crypto.randomUUID?crypto.randomUUID():'v_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2));
+      localStorage.setItem(STORAGE_KEY,visitorId);
+    }
+  } catch(e) {
+    visitorId='session_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2);
+  }
+  var ref='';
+  try { ref=document.referrer?new URL(document.referrer).hostname:''; } catch(e) {}
+  var event={
+    project_id:PROJECT_ID,
+    event_type:'page_view',
+    visitor_id:visitorId,
+    page_path:location.pathname.slice(0,500)||'/',
+    referrer_host:ref.slice(0,253)||null
+  };
+  fetch(SUPABASE_URL+'/rest/v1/bb_website_events',{
+    method:'POST',
+    mode:'cors',
+    keepalive:true,
+    headers:{
+      'Content-Type':'application/json',
+      'apikey':PUBLIC_KEY,
+      'Authorization':'Bearer '+PUBLIC_KEY,
+      'Prefer':'return=minimal'
+    },
+    body:JSON.stringify(event)
+  }).catch(function(){});
+})();
+</script>
+<script>
+(function(){
+ const form=document.getElementById('greetingNameForm'), input=document.getElementById('greetingNameInput'), details=document.getElementById('greetingEdit');
+ if(!form||!input||!details)return;
+ details.addEventListener('toggle',function(){if(details.open)input.value=profile.owner||'';});
+ form.addEventListener('submit',function(e){e.preventDefault();const name=input.value.trim();if(!name)return;profile.owner=name;saveProfile();const owner=document.getElementById('settingOwner');if(owner)owner.value=name;updateGreeting();details.open=false;if(typeof toast==='function')toast('Name saved.');});
+})();
 </script>
 </body>
 </html>
